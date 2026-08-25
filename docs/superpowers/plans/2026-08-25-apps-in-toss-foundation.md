@@ -6,7 +6,7 @@
 
 **Architecture:** 루트 Next.js는 손대지 않는다. `miniapp/`을 npm 워크스페이스로 추가하고 `src/data`·`src/lib`를 **경로 별칭으로 참조**한다 — 파일을 옮기지 않으므로 기존 572개 테스트가 그대로 두 앱을 지킨다. 공유면의 순수성은 회귀 테스트로 고정한다.
 
-**Tech Stack:** `@apps-in-toss/web-framework`, `@toss/tds-mobile`, `@emotion/react`, Vite, TypeScript, Vitest
+**Tech Stack:** `@apps-in-toss/web-framework@3.1.1` (CLI 바이너리는 `ait`, 설정 파일은 `apps-in-toss.config.ts`), `@toss/tds-mobile`, `@emotion/react`, Vite, TypeScript, Vitest
 
 ## 상위 문서
 
@@ -36,7 +36,7 @@
 | `miniapp/package.json` | 미니앱 의존성. 웹과 분리된 React 버전을 갖는다 |
 | `miniapp/tsconfig.json` | `@data/*`·`@lib/*` 경로 별칭 |
 | `miniapp/vite.config.ts` | 같은 별칭의 번들러 쪽 짝 + Vitest 설정 |
-| `miniapp/granite.config.ts` | 콘솔 등록값(`appName`·`displayName`·`icon`·`primaryColor`) |
+| `miniapp/apps-in-toss.config.ts` | 콘솔 등록값(`appName`·`displayName`·`icon`·`primaryColor`) |
 | `miniapp/src/shared/shared-manifest.ts` | **미니앱이 공유하는 lib 모듈의 명시적 목록.** 공유면의 경계를 코드로 고정한다 |
 | `miniapp/src/shared/purity.test.ts` | 공유 모듈이 react/next/supabase를 끌어오지 않음을 지킨다 |
 | `miniapp/src/shared/tickets.test.ts` | 공유된 티켓 상수가 미니앱 쪽에서도 하루 3회로 읽힘을 고정한다 |
@@ -101,8 +101,8 @@ Expected: `react` 항목의 범위가 출력된다. `^18`이면 스펙 T2대로 
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "granite dev",
-    "build": "granite build",
+    "dev": "ait dev",
+    "build": "ait build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -115,6 +115,8 @@ Expected: `react` 항목의 범위가 출력된다. `^18`이면 스펙 T2대로 
     "react-dom": "<REACT_RANGE>"
   },
   "devDependencies": {
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
     "typescript": "^5.8.3",
     "vite": "^6",
     "vitest": "^2.1.9"
@@ -256,7 +258,7 @@ EOF
       "@lib/*": ["../src/lib/*"]
     }
   },
-  "include": ["src", "vite.config.ts", "granite.config.ts", "../src/data", "../src/lib"]
+  "include": ["src", "vite.config.ts", "apps-in-toss.config.ts", "../src/data", "../src/lib"]
 }
 ```
 
@@ -274,6 +276,9 @@ export default defineConfig({
       "@data": fileURLToPath(new URL("../src/data", import.meta.url)),
       "@lib": fileURLToPath(new URL("../src/lib", import.meta.url)),
     },
+    // @emotion/react는 peer가 >=16.8.0이라 루트의 React 19로도 충족돼 호이스팅된다.
+    // 그대로 두면 미니앱 코드는 18을, emotion은 19를 집어 훅 dispatcher가 갈린다.
+    dedupe: ["react", "react-dom", "@emotion/react"],
   },
   test: { globals: true, environment: "node" },
 });
@@ -418,7 +423,7 @@ EOF
 ### Task 3: 미니앱 셸 — 샌드박스에서 첫 화면
 
 **Files:**
-- Create: `miniapp/granite.config.ts`
+- Create: `miniapp/apps-in-toss.config.ts`
 - Create: `miniapp/src/App.tsx`
 - Create: `miniapp/index.html`
 
@@ -426,7 +431,7 @@ EOF
 - Consumes: Task 2의 `@data/*`·`@lib/*` 별칭
 - Produces: 샌드박스에서 뜨는 최소 화면. 이후 화면 계획(계획 3)이 이 셸 위에 올라간다
 
-- [ ] **Step 1: 콘솔 등록값으로 granite.config.ts를 쓴다**
+- [ ] **Step 1: 콘솔 등록값으로 apps-in-toss.config.ts를 쓴다**
 
 `appName`은 **앱인토스 콘솔에 등록한 값과 정확히 같아야 한다.** 다르면 샌드박스에서 뜨지 않는다. 콘솔 값을 모르면 여기서 멈추고 확인한다 — 추측해서 채우지 않는다.
 
