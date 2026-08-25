@@ -32,7 +32,7 @@ SEO는 미니앱에서 의미를 잃는다. 카드 상세 78쪽 색인은 **웹 
 | # | 결정 | 값 |
 |---|---|---|
 | T1 | 코드 배치 | **무이동 워크스페이스.** 루트 Next.js는 그대로 두고 `miniapp/`만 추가한다. `src/data`·`src/lib`는 별칭으로 참조하고 **파일을 옮기지 않는다.** 해석문 정본이 한 벌로 남고 기존 572개 테스트가 이동 없이 두 앱을 지킨다 |
-| T2 | 프레임워크 | `@apps-in-toss/web-framework` + `@toss/tds-mobile`·`@toss/tds-mobile-ait`, `@emotion/react@^11`, **React 18**. 설정은 `granite.config.ts`(`appName`·`displayName`·`icon`·`primaryColor`)가 콘솔 값과 일치해야 한다 |
+| T2 | 프레임워크 | `@apps-in-toss/web-framework` + `@toss/tds-mobile`·`@toss/tds-mobile-ait`, `@emotion/react@^11`, **React 18**(실측: tds-mobile 2.5.1 peer가 19 미지원). 설정은 `granite.config.ts`(`appName`·`displayName`·`icon`·`primaryColor`)가 콘솔 값과 일치해야 한다 |
 | T3 | 인증 | **토스 로그인.** 클라이언트는 `appLogin()`으로 인가 코드만 받는다. 토큰 교환·사용자 정보 조회·복호화는 **반드시 서버**에서 한다 |
 | T4 | 수집 정보 | **`userKey`만 쓴다.** `ci`·`name`·`phone`·`birthday`·`gender`는 **받지 않는다.** 타로 해석에 쓰이지 않는 정보이고, 받는 순간 복호화 키 관리·처리방침·심사 부담이 모두 늘어난다 |
 | T5 | 계정 매핑 | Supabase에 **`(app_id, user_key)` 복합키**로 매핑한다. `userKey`는 앱 단위 식별자라 앱이 다르면 같은 사람도 값이 다르다 — 단독 primary key로 쓰지 않는다 |
@@ -171,11 +171,12 @@ createOneTimePurchaseOrder()  → 결제창
 **착수 전에 닫혀야 한다. 어느 하나가 막혀도 설계가 바뀐다.**
 
 > 2026-08-25 닫힘 — **심사 카테고리**: 앱 정보 통과 확인. **Vercel mTLS**: 실증 완료(§3.4).
+>
+> 2026-08-26 닫힘 — **React 버전: 18로 확정.** `@toss/tds-mobile@2.5.1`의 peer가 `react: ^16.8.3 || ^17 || ^18`이라 **19를 지원하지 않는다.** 공유면을 19로 넓히려던 여지는 없다. `@apps-in-toss/web-framework`는 3.1.1.
 
 | # | 항목 | 왜 막히나 |
 |---|---|---|
-| U1 | **React 18 고정 요구** | [연동 가이드](https://developers-apps-in-toss.toss.im/ai-vibe-coding/tutorials/webview.md)가 `react@^18`을 명시한다. 최신 SDK에서도 유효한지 확인이 필요하다. 19가 되면 공유면을 더 넓힐 수 있다 |
-| U2 | 사업자 업종 일치 | 등록 진행 중. 업종이 미니앱 카테고리와 맞아야 출시된다. 부가가치세 면세 사업자는 등록 불가 |
+| U1 | 사업자 업종 일치 | 등록 진행 중. 업종이 미니앱 카테고리와 맞아야 출시된다. 부가가치세 면세 사업자는 등록 불가 |
 
 ## 7. 리드타임
 
