@@ -41,6 +41,10 @@
 
 **역방향은 카드마다 독립 50%다.** `@lib/orientation`의 `pickOrientations`를 쓴다.
 
+**같은 주제를 다시 열면 새로 뽑지 않고 그날의 기존 결과를 보여 준다.** 웹의 `slotState`가 이미 뽑은 (유형, 주제)에 `completed`와 `readingId`를 돌려주는 것과 같다. 이렇게 하지 않으면 같은 날 같은 주제로 리딩이 무한히 쌓이고, 하루 한 장이라는 이 서비스의 리듬도 무너진다. `findReadingFor`가 그 기존 기록을 찾는다.
+
+**저장값은 믿지 않는다.** 기기에 남은 JSON을 우리가 통제하지 못한다. 배열이기만 하면 통과시키면 원소가 `null`일 때 정책 계층이 `TypeError`로 죽고, 파싱에서 막으려던 빈 화면이 렌더에서 그대로 난다. **원소 단위로 검사해 걸러낸다.**
+
 ---
 
 ## File Structure
@@ -84,9 +88,12 @@
   - `usedFocusesOn(store: MiniStore, date: Date): Set<FocusId>`
   - `remainingDraws(store: MiniStore, date: Date): number`
   - `canDraw(store: MiniStore, date: Date, focus: FocusId): boolean`
-  - `emptyStore(): MiniStore`
-  - `parseStore(raw: string | null): MiniStore`
-  - `loadStore(): Promise<MiniStore>` / `saveStore(s: MiniStore): Promise<void>`
+  - `findReadingFor(store: MiniStore, date: Date, focus: FocusId): MiniReading | null`
+  - `emptyStore(): MiniStore` — **`types.ts`에 둔다**(순수). `policy`와 `storage`가 함께 쓴다
+  - `FOCUS_IDS: readonly FocusId[]` — **`types.ts`의 리터럴**. `@data/focus`를 값으로 끌어오지 않는다
+  - `parseStore(raw: string | null): MiniStore` — 원소 단위 검증 포함
+  - `loadStore(): Promise<{ store: MiniStore; loaded: boolean }>`
+  - `saveStore(s: MiniStore): Promise<boolean>` — 던지지 않고 성패를 돌려준다
   - `STORE_KEY: string`
 
 - [ ] **Step 1: 타입을 쓴다**
