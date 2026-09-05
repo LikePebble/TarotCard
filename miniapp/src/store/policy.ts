@@ -1,8 +1,7 @@
-import { FOCUS_OPTIONS, type FocusId } from "@data/focus";
+import type { FocusId } from "@data/focus";
 import { localDateOf } from "@lib/period";
 import { DAILY_TICKETS_BASE, SIGNED_IN_BONUS } from "@lib/tickets-policy";
-export { emptyStore } from "./storage";
-import type { MiniStore } from "./types";
+import type { MiniReading, MiniStore } from "./types";
 
 /**
  * 하루에 받을 수 있는 횟수.
@@ -12,8 +11,6 @@ import type { MiniStore } from "./types";
  * 보너스가 항상 붙은 것으로 본다.
  */
 export const DAILY_LIMIT = DAILY_TICKETS_BASE + SIGNED_IN_BONUS;
-
-export const FOCUS_IDS: FocusId[] = FOCUS_OPTIONS.map((o) => o.id);
 
 /**
  * 그날 이미 쓴 주제들.
@@ -33,7 +30,19 @@ export function remainingDraws(store: MiniStore, date: Date): number {
   return Math.max(0, DAILY_LIMIT - usedFocusesOn(store, date).size);
 }
 
-/** 이미 오늘 쓴 주제는 남은 횟수와 무관하게 다시 볼 수 있다. */
+export function findReadingFor(
+  store: MiniStore,
+  date: Date,
+  focus: FocusId,
+): MiniReading | null {
+  const day = localDateOf(date);
+  return store.readings.reduce<MiniReading | null>((latest, reading) => {
+    if (reading.localDate !== day || reading.focus !== focus) return latest;
+    return latest === null || reading.at > latest.at ? reading : latest;
+  }, null);
+}
+
+/** 이미 오늘 쓴 주제는 다시 볼 수 있다(새로 뽑지 않고 findReadingFor로 기존 기록을 연다). */
 export function canDraw(store: MiniStore, date: Date, focus: FocusId): boolean {
   const used = usedFocusesOn(store, date);
   return used.has(focus) || used.size < DAILY_LIMIT;

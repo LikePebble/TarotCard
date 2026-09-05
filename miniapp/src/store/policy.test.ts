@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { DAILY_LIMIT, canDraw, emptyStore, remainingDraws, usedFocusesOn } from "./policy";
-import type { MiniReading, MiniStore } from "./types";
+import { DAILY_LIMIT, canDraw, findReadingFor, remainingDraws, usedFocusesOn } from "./policy";
+import { emptyStore, type MiniReading, type MiniStore } from "./types";
 
-const AT = new Date("2026-08-26T09:00:00+09:00");
+const AT = new Date(2026, 7, 26, 9, 0, 0);
 
 function reading(focus: MiniReading["focus"], localDate: string): MiniReading {
   return {
@@ -49,10 +49,16 @@ describe("하루 횟수", () => {
     ]);
     expect(remainingDraws(s, AT)).toBe(0);
   });
+
+  it("자정을 지나면 하루 횟수가 다시 찬다", () => {
+    const s = storeWith([reading("love", "2026-08-26")]);
+    expect(remainingDraws(s, new Date(2026, 7, 26, 23, 59))).toBe(2);
+    expect(remainingDraws(s, new Date(2026, 7, 27, 0, 1))).toBe(3);
+  });
 });
 
 describe("뽑기 가능 여부", () => {
-  it("이미 오늘 뽑은 주제는 다시 뽑을 수 있다", () => {
+  it("이미 오늘 뽑은 주제는 새로 뽑지 않고 다시 볼 수 있다", () => {
     const s = storeWith([reading("love", "2026-08-26")]);
     expect(canDraw(s, AT, "love")).toBe(true);
   });
@@ -73,5 +79,27 @@ describe("뽑기 가능 여부", () => {
       reading("self", "2026-08-26"),
     ]);
     expect(canDraw(s, AT, "work")).toBe(true);
+  });
+});
+
+describe("기존 리딩 찾기", () => {
+  it("없으면 null이다", () => {
+    expect(findReadingFor(emptyStore(), AT, "love")).toBeNull();
+  });
+
+  it("같은 날 같은 주제의 기록을 찾는다", () => {
+    const love = reading("love", "2026-08-26");
+    expect(findReadingFor(storeWith([love]), AT, "love")).toBe(love);
+  });
+
+  it("어제 기록은 찾지 않는다", () => {
+    const s = storeWith([reading("love", "2026-08-25")]);
+    expect(findReadingFor(s, AT, "love")).toBeNull();
+  });
+
+  it("같은 날 여러 기록 중 가장 최근 것을 찾는다", () => {
+    const earlier = { ...reading("love", "2026-08-26"), at: "2026-08-26T09:00:00.000Z" };
+    const latest = { ...reading("love", "2026-08-26"), at: "2026-08-26T10:00:00.000Z" };
+    expect(findReadingFor(storeWith([latest, earlier]), AT, "love")).toBe(latest);
   });
 });

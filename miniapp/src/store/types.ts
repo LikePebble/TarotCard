@@ -1,5 +1,8 @@
 import type { FocusId } from "@data/focus";
 
+export const FOCUS_IDS = ["day", "love", "work", "self", "health", "money"] as const;
+const _check: readonly FocusId[] = FOCUS_IDS;
+
 /** 카드 방향. 웹 store.ts의 같은 이름 타입과 값이 같다. */
 export type Orientation = "upright" | "reversed";
 
@@ -26,3 +29,7 @@ export type MiniStore = {
   /** 마지막으로 고른 덱. */
   deckId: string;
 };
+
+export function emptyStore(): MiniStore {
+  return { readings: [], journal: {}, deckId: "classic" };
+}
