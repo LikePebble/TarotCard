@@ -258,9 +258,14 @@ EOF
       "@lib/*": ["../src/lib/*"]
     }
   },
-  "include": ["src", "vite.config.ts", "apps-in-toss.config.ts", "../src/data", "../src/lib"]
+  "include": ["src", "vite.config.ts", "apps-in-toss.config.ts"]
 }
 ```
+
+`include`에 `../src/data`·`../src/lib`를 넣지 않는다. 넣으면 웹 테스트 파일까지
+검사 대상이 되는데, 그것들은 웹 별칭 `@/*`를 쓰므로 미니앱 tsconfig에서 풀리지
+않아 `tsc`가 깨진다. 공유 모듈은 별칭 import를 따라 **전이적으로** 검사되므로
+`include`에 적을 필요가 없다.
 
 - [ ] **Step 2: 같은 별칭을 번들러에 선언한다**
 
