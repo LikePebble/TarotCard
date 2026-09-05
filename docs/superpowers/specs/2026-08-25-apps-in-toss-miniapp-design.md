@@ -5,6 +5,7 @@
 - 상위 문서: [`2026-07-19-arcana-ia-design.md`](2026-07-19-arcana-ia-design.md) (D1 게스트 우선, §10 카피 가이드), [`2026-07-24-entitlement-collection-foundation-design.md`](2026-07-24-entitlement-collection-foundation-design.md)
 - 외부 근거: [앱인토스 개발자센터](https://developers-apps-in-toss.toss.im/llms.txt) (2026-08-25 열람)
 - 범위: 아르카를 토스 앱 안의 미니앱으로 출시한다. **웹 기능 전부에서 "과거·현재·미래"(3카드) 리딩만 제외**한다.
+- **2026-08-26 모델 변경**: 유료화 없이 **인앱 광고만** 붙인다(현행 웹과 같은 무료+광고). IAP는 범위에서 빠지고, 인증은 1차에 **사용자 식별키**로 간다.
 
 ## 1. 배경
 
@@ -33,19 +34,20 @@ SEO는 미니앱에서 의미를 잃는다. 카드 상세 78쪽 색인은 **웹 
 |---|---|---|
 | T1 | 코드 배치 | **무이동 워크스페이스.** 루트 Next.js는 그대로 두고 `miniapp/`만 추가한다. `src/data`·`src/lib`는 별칭으로 참조하고 **파일을 옮기지 않는다.** 해석문 정본이 한 벌로 남고 기존 572개 테스트가 이동 없이 두 앱을 지킨다 |
 | T2 | 프레임워크 | 콘솔 `appName`은 **`arcatarot`**(딥링크 `intoss://arcatarot`의 키이기도 하다). `@apps-in-toss/web-framework@3.1.1`, `@toss/tds-mobile`·`@toss/tds-mobile-ait`, `@emotion/react@^11`, **React 18**. 설정 파일은 ~~`granite.config.ts`~~ **→ `apps-in-toss.config.ts`** (3.x에서 개명). 스크립트는 ~~`ait dev`/`ait build`~~ **→ `dev: "vite ..."`, `build: "vite build && ait build"`** — `ait`는 번들러를 대체하지 않고 빌드 뒤에 덧붙는 단계다. §3.6 참조 |
-| T3 | 인증 | **토스 로그인.** 클라이언트는 `appLogin()`으로 인가 코드만 받는다. 토큰 교환·사용자 정보 조회·복호화는 **반드시 서버**에서 한다 |
-| T4 | 수집 정보 | **`userKey`만 쓴다.** `ci`·`name`·`phone`·`birthday`·`gender`는 **받지 않는다.** 타로 해석에 쓰이지 않는 정보이고, 받는 순간 복호화 키 관리·처리방침·심사 부담이 모두 늘어난다 |
-| T5 | 계정 매핑 | Supabase에 **`(app_id, user_key)` 복합키**로 매핑한다. `userKey`는 앱 단위 식별자라 앱이 다르면 같은 사람도 값이 다르다 — 단독 primary key로 쓰지 않는다 |
-| T6 | 파트너 서버 | 기존 Next.js의 **`/api/toss/*` 라우트**가 맡는다. 토스 로그인과 IAP 검증이 **같은 mTLS 인증서**를 쓰므로 서버를 나눌 이유가 없다. **Node.js 런타임 고정** — §3.4 참조 |
+| T3 | 인증 | ~~토스 로그인~~ **→ 2026-08-26 개정: 1차는 사용자 식별키(해시).** 토스 로그인은 사업자 등록이 필수인데 광고 모델에서는 그것이 유일한 등록 의존이 된다. 식별키는 서버도 등록도 없이 고유 식별자를 준다(2026-04-09부터 비게임 지원). **토스 로그인은 2차**에 올린다 |
+| T4 | 수집 정보 | **개인정보를 받지 않는다.** 1차는 식별키만 쓴다. 토스 로그인을 붙이는 2차에도 `userKey`만 쓰고 `ci`·`name`·`phone`·`birthday`·`gender`는 받지 않는다 |
+| T5 | 기록 보관 | **1차는 기기 안에만.** 식별키 + `Storage` API로 남긴다. 계정 동기화는 2차에 토스 로그인과 함께 온다. 그때 Supabase에 `(app_id, user_key)` 복합키로 매핑한다 — `userKey`는 앱 단위 식별자라 단독 primary key로 쓰지 않는다 |
+| T6 | 파트너 서버 | **1차 범위 밖.** 광고는 클라이언트 SDK로만 붙고, 식별키도 서버가 필요 없다. mTLS 파트너 서버(`/api/toss/*`)는 토스 로그인을 올리는 2차의 일이다 |
 | T7 | 리딩 범위 | **"오늘의 카드"(`spread="one"`)만.** "과거·현재·미래"(`spread="three"`)는 미니앱에 넣지 않는다. `tickets.ts`가 이미 `"one"`만 다루므로 티켓 로직에 변경이 없다 |
 | T8 | 하루 횟수 | **하루 3회.** 상수를 새로 만들지 않고 `DAILY_TICKETS_BASE`(2) + `SIGNED_IN_BONUS`(1)를 재사용한다. 미니앱은 토스 로그인을 전제하므로 항상 3회다 |
 | T9 | 클래식 덱 | **78장 전부 공개.** 뽑지 않아도 도감에서 볼 수 있다. 현행 `collectionVisibility`가 이미 이렇게 동작하므로 변경 없음 |
-| T10 | 프리미엄 덱 수집 | **미소지면 뽑아서 만난 카드만 도감에 남고, 구매하는 순간 78장이 전부 열린다.** 현행 `deckOwnedBy`·`collectionVisibility`가 이미 이 모델이므로 로직 변경이 없다. 미니앱은 출시 프로모션 플래그를 **끄고**(`launchPromoDecks=false`) IAP 소유로 판정한다 — 웹이 지금 전 덱을 열어 두고 있는 건 출시 기념 프로모션이 켜져 있기 때문이다 |
-| T11 | 자산 | 클래식 78장(3.5MB)만 번들에 넣는다. 프리미엄 덱 3개(각 11~15MB)는 **구매 후 CDN 다운로드**. 토스 문서가 "최소 리소스만 번들, 대용량은 외부 스토리지" 를 권한다 |
-| T12 | 결제 | **일회성 구매(`createOneTimePurchaseOrder`)**. 구독은 쓰지 않는다. 디지털 상품이므로 IAP만 허용되고 외부 결제는 불가 |
+| T10 | 프리미엄 덱 | **미니앱은 4종 전부 개방한다.** IAP가 빠졌으므로 소유를 판정할 수단이 없고, 현행 웹도 출시 기념 프로모션으로 전부 열려 있다. `launchPromoDecks=true`로 둔다. ~~미니앱은 프로모션 플래그를 끄고 IAP 소유로 판정한다~~ → 2026-08-26 개정 |
+| T11 | 자산 | 덱 4종을 다 열므로 아트가 41.5MB다. 100MB 한도 안이지만 토스 문서가 "최소 리소스만 번들, 대용량은 외부 스토리지"를 권한다. **클래식(3.5MB)만 번들에 넣고 프리미엄 3종은 CDN에서 받는다** |
+| T12 | 수익화 | ~~일회성 구매(IAP)~~ **→ 2026-08-26 개정: 인앱 광고만.** 유료화는 넣지 않는다. 광고만 붙이면 **사업자 등록 없이** 광고 ID 발급과 수익화를 시작할 수 있다(누적 예상수익 5천원 미만 등 유예 조건). 콘솔에서 광고 그룹을 만들어 `adGroupId`를 받는다 — 구글 등록에 최대 2시간 |
 | T13 | SEO | **범위 밖.** 메타데이터·구조화 데이터·사이트맵은 미니앱에 넣지 않는다 |
-| T14 | 저장소 | **`localStorage`를 쓰지 않는다.** SDK 3.x는 기존 localStorage 데이터에 접근하지 못하며 `Storage` API를 쓰라고 명시한다. 웹의 `store.ts`가 localStorage 기반이므로 **미니앱 상태 저장은 공유하지 않고 따로 만든다** |
-| T15 | CORS | 파트너 서버(`/api/toss/*`)는 **`https://arcatarot.web.tossmini.com`**(운영)과 **`https://arcatarot.private-web.tossmini.com`**(콘솔 QR 테스트) 두 오리진을 허용해야 한다. 등록하지 않으면 로그인·결제 호출이 차단된다 |
+| T14 | 저장소 | **`localStorage`를 쓰지 않는다.** SDK 3.x는 기존 localStorage 데이터에 접근하지 못하며 `Storage` API를 쓰라고 명시한다. 웹의 `store.ts`가 localStorage 기반이므로 **미니앱 상태 저장은 공유하지 않고 따로 만든다.** 3.2.0부터 `Storage.getItems`·`setItems`로 여러 값을 한 번에 읽고 쓸 수 있다 |
+| T15 | CORS | **1차는 해당 없음**(파트너 서버가 없다). 2차에 서버를 붙일 때 허용할 오리진은 ~~`web.tossmini.com`~~ **→ SDK 3.1.1에서 바뀌었다**: 운영 `https://arcatarot.apps.tossmini.com`, 콘솔 QR `https://arcatarot.private-apps.tossmini.com` (릴리즈 노트 2026-08-25) |
+| T16 | 광고 배치 | 배너는 `TossAds.initialize` → `attachBanner`(반환된 `destroy()`로 해제). 전면형·보상형은 `loadFullScreenAd` → `showFullScreenAd`이고 **타입은 `adGroupId`가 결정**한다. 개발 중에는 반드시 테스트 ID를 쓴다 — 배너 `ait-ad-test-banner-id`, 전면형 `ait-ad-test-interstitial-id`, 보상형 `ait-ad-test-rewarded-id`. 보상 지급은 **`userEarnedReward` 이벤트에서만** 한다(`dismissed`만으로 지급 금지) |
 
 ## 3. 구조
 
@@ -81,48 +83,44 @@ React 18/19 충돌을 흡수한다.
 | 상점 | 프리미엄 덱 IAP |
 | 마이 | 로그인 상태, 남은 횟수, 약관·처리방침 |
 
-### 3.2 로그인 흐름
+### 3.2 인증과 기록 (1차)
+
+서버가 없다. 클라이언트만으로 닫힌다.
 
 ```
-미니앱                    파트너 서버(/api/toss)            토스 API
-  │
-  ├─ appLogin() ─→ [사용자 동의]
-  │
-  └─ authorizationCode ──→ POST /api/toss/login
-                             ├─→ /oauth2/generate-token   (mTLS)
-                             ├─→ /oauth2/login-me         (mTLS)
-                             └─→ Supabase upsert (app_id, user_key)
-                                  ↓
-                             세션 반환
+미니앱
+  ├─ 사용자 식별키 발급 (해시)   ← 서버·사업자 등록 불필요
+  └─ Storage API로 기기에 기록    ← localStorage 아님 (T14)
 ```
 
-인가 코드는 **유효 10분·일회성**이고 클라이언트에 저장하지 않는다.
-AccessToken(1시간)·RefreshToken(14일)은 **서버에만** 둔다.
+기기를 바꾸면 기록이 끊긴다. 그것이 1차의 알려진 한계이고, **토스 로그인을
+올리는 2차에 계정 동기화로 해소한다.** 그때 식별키로 쌓인 기록을 계정으로
+옮기는 이전 로직이 필요하다 — 2차 계획이 그 일을 맡는다.
 
-`scope`는 값이 늘어날 수 있다 — 2026년 1월 2일에 `user_key`가 추가된 전례가
-있다. **알 수 없는 scope 값에 예외를 던지지 않도록** 관대하게 파싱한다.
+### 3.3 광고 (1차 수익화)
 
-### 3.3 결제 흐름
+배너:
 
 ```
-getProductItemList()          → 상품 목록 표시
-createOneTimePurchaseOrder()  → 결제창
-  └─ processProductGrant({orderId})   ← 30초 안에 true를 반환해야 한다
-       └─ POST /api/toss/order  (mTLS로 주문 상태 검증) → 덱 소유 기록
-앱 재실행 시
-  getPendingOrders() → 지급 → completeProductGrant({orderId})
+TossAds.initialize({ callbacks: { onInitialized: () => {} } });
+const slot = TossAds.attachBanner("<adGroupId>", el, { theme: "auto", ... });
+slot.destroy();   // 정리
 ```
 
-**30초가 이 설계에서 가장 좁은 문이다.** 콜백이 시간 안에 `true`를 돌려주지
-못하면 사용자에게 환불 페이지가 뜬다. 지급 처리는 낙관적으로 로컬에 먼저
-반영하고 서버 기록은 뒤따르게 한다.
+전면형·보상형은 `loadFullScreenAd` → `showFullScreenAd`이고 **타입을
+`adGroupId`가 결정**한다. 개발 중에는 테스트 ID를 쓴다(T16).
 
-기기를 바꿔도 소유가 유지되어야 하므로 **소유 상태의 권위는 서버**다.
-`(app_id, user_key)`에 매단다.
+보상 지급은 **`userEarnedReward` 이벤트에서만** 한다. `dismissed`만 보고
+지급하면 광고를 끝까지 보지 않은 사용자에게도 지급된다.
 
-### 3.4 mTLS 구현 — 검증 완료 (2026-08-25)
+광고 자리는 **결과 화면 이후**로 잡는다. 카드를 뽑아 해석을 읽는 동안에는
+끼어들지 않는다 — 조용히 나를 돌아보는 시간이 이 서비스의 값이고, 그 한가운데를
+광고로 끊으면 남는 것이 없다.
 
-로컬에 클라이언트 인증서를 요구하는 서버를 세워 왕복을 실증했다.
+### 3.4 mTLS 구현 — **2차용**. 검증 완료 (2026-08-25)
+
+1차에는 파트너 서버가 없다(T6). 아래는 토스 로그인을 올리는 2차를 위해
+미리 확인해 둔 것이다. 로컬에 클라이언트 인증서를 요구하는 서버를 세워 왕복을 실증했다.
 
 | 시나리오 | 결과 |
 |---|---|
@@ -201,7 +199,7 @@ export default defineConfig({
 | 공유 코어 | `./node_modules/.bin/tsc --noEmit` + `./node_modules/.bin/vitest run` (기존 572개가 두 앱을 함께 지킨다) |
 | 미니앱 로직 | 순수 로직만 `*.test.ts`. **React 컴포넌트는 유닛테스트하지 않는다**(리포 규약) |
 | 미니앱 화면 | **AIT Devtools를 띄운 로컬 브라우저에서 확인.** SDK 3.x부터 샌드박스 앱 설치·로그인이 필요 없다. 정적 HTML로는 판정하지 않고 실제로 렌더된 화면과 상호작용으로 본다 |
-| IAP | 3종 필수 — ①결제 성공 ②결제 성공 + 서버 지급 실패 ③30초 초과. 최종 확인은 콘솔 업로드 후 토스앱에서 한다 |
+| 광고 | 테스트 ID로 배너 렌더·이벤트(`onAdRendered`→`onAdImpression`), 보상형은 `userEarnedReward` 도달까지 확인. 실 광고는 콘솔 업로드 후 토스앱에서 본다 |
 | 출시 게이트 | [비게임 출시 가이드](https://developers-apps-in-toss.toss.im/checklist/app-nongame.md) 8개 카테고리 대조 + `docs/release/pre-deployment-checklist.md` |
 
 번들 크기는 빌드마다 확인한다. 100MB는 압축 해제 기준이다.
@@ -209,11 +207,12 @@ export default defineConfig({
 ## 5. 하지 않는 것
 
 - 3카드 리딩 (T7)
-- 구독 결제 (T12)
+- **모든 유료화** — IAP·구독·토스페이 (T12)
+- 파트너 서버와 mTLS — 2차로 미룸 (T6)
+- 토스 로그인 — 2차로 미룸 (T3)
 - SEO·메타데이터·사이트맵 (T13)
 - 개인정보 수집 — 이름·전화·생년월일·CI·성별 (T4)
 - 웹 코드의 이동이나 재배치 (T1)
-- 인앱 광고 — 첫 출시 범위 밖
 - 웹과 미니앱 간 기록 통합 — 계정 체계가 다르다(웹은 카카오/구글, 미니앱은 토스). 같은 사람이 양쪽을 써도 기록은 따로 쌓인다
 
 ## 6. 미해결 결정 · 확인이 필요한 것
@@ -235,7 +234,8 @@ export default defineConfig({
 
 코드보다 앞에 있는 것들이다.
 
-- **사업자 등록** — 인앱 광고·인앱 결제·토스페이·프로모션·비즈 월렛·**토스 로그인**을 쓰려면 필수. 검토 영업일 1~2일. IAP는 토스 로그인이 선행 조건이라 셋이 한 덩어리다
+- **사업자 등록 — 1차에는 필요 없다.** 광고만 붙이면 등록 없이 광고 ID 발급과 수익화를 시작할 수 있다(누적 예상수익 5천원 미만 등 유예 조건). **토스 로그인·IAP·토스페이·프로모션에는 여전히 필수**이므로 2차의 선행 조건으로 남는다. 검토 영업일 1~2일
+- **광고 그룹** — 콘솔에서 만들어 `adGroupId`를 받는다. 구글에 등록되기까지 최대 2시간
 - **검수** — 영업일 최대 3일, 카테고리에 따라 7일 이상. 한 번에 한 버전만 제출
 - **번들** — `.ait`, 압축 해제 100MB 이하
 - **롤백 불가** — SDK 3.x 번들을 한 번 출시하면 2.x로 되돌릴 수 없다. 콘솔 QR 테스트를 충분히 거친 뒤 출시한다
