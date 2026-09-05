@@ -433,13 +433,13 @@ EOF
 
 - [ ] **Step 1: 콘솔 등록값으로 apps-in-toss.config.ts를 쓴다**
 
-`appName`은 **앱인토스 콘솔에 등록한 값과 정확히 같아야 한다.** 다르면 샌드박스에서 뜨지 않는다. 콘솔 값을 모르면 여기서 멈추고 확인한다 — 추측해서 채우지 않는다.
+`appName`은 **앱인토스 콘솔에 등록한 값과 정확히 같아야 한다.** 다르면 샌드박스에서 뜨지 않는다. 값은 확인됐다 — `arcatarot`. 이 문자열을 그대로 쓰고 바꾸지 않는다.
 
 ```ts
 import { defineConfig } from "@apps-in-toss/web-framework/config";
 
 export default defineConfig({
-  appName: "<콘솔에 등록한 appName>",
+  appName: "arcatarot",
   displayName: "아르카 타로",
   icon: "./public/icon.png",
   primaryColor: "#1B1735",

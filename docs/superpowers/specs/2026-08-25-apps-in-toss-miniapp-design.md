@@ -32,7 +32,7 @@ SEO는 미니앱에서 의미를 잃는다. 카드 상세 78쪽 색인은 **웹 
 | # | 결정 | 값 |
 |---|---|---|
 | T1 | 코드 배치 | **무이동 워크스페이스.** 루트 Next.js는 그대로 두고 `miniapp/`만 추가한다. `src/data`·`src/lib`는 별칭으로 참조하고 **파일을 옮기지 않는다.** 해석문 정본이 한 벌로 남고 기존 572개 테스트가 이동 없이 두 앱을 지킨다 |
-| T2 | 프레임워크 | `@apps-in-toss/web-framework@3.1.1` + `@toss/tds-mobile`·`@toss/tds-mobile-ait`(2.5.1), `@emotion/react@^11`, **React 18**(실측: tds-mobile 2.5.1 peer가 19 미지원). 설정 파일은 ~~`granite.config.ts`~~ **→ 2026-08-26 정정: `apps-in-toss.config.ts`.** CLI 3.1.1이 탐색하는 이름이 이것이고 `granite.config`는 마이그레이션 안내에만 남은 레거시다. CLI 바이너리도 `granite`가 아니라 **`ait`** 하나뿐이다 |
+| T2 | 프레임워크 | 콘솔 `appName`은 **`arcatarot`**(2026-08-26 확인). `@apps-in-toss/web-framework@3.1.1` + `@toss/tds-mobile`·`@toss/tds-mobile-ait`(2.5.1), `@emotion/react@^11`, **React 18**(실측: tds-mobile 2.5.1 peer가 19 미지원). 설정 파일은 ~~`granite.config.ts`~~ **→ 2026-08-26 정정: `apps-in-toss.config.ts`.** CLI 3.1.1이 탐색하는 이름이 이것이고 `granite.config`는 마이그레이션 안내에만 남은 레거시다. CLI 바이너리도 `granite`가 아니라 **`ait`** 하나뿐이다 |
 | T3 | 인증 | **토스 로그인.** 클라이언트는 `appLogin()`으로 인가 코드만 받는다. 토큰 교환·사용자 정보 조회·복호화는 **반드시 서버**에서 한다 |
 | T4 | 수집 정보 | **`userKey`만 쓴다.** `ci`·`name`·`phone`·`birthday`·`gender`는 **받지 않는다.** 타로 해석에 쓰이지 않는 정보이고, 받는 순간 복호화 키 관리·처리방침·심사 부담이 모두 늘어난다 |
 | T5 | 계정 매핑 | Supabase에 **`(app_id, user_key)` 복합키**로 매핑한다. `userKey`는 앱 단위 식별자라 앱이 다르면 같은 사람도 값이 다르다 — 단독 primary key로 쓰지 않는다 |
@@ -56,7 +56,7 @@ TarotCard/
       login/route.ts      ← 인가 코드 → 토큰 교환 → userKey
       order/route.ts      ← 주문 상태 검증
   miniapp/                ← 미니앱 워크스페이스 (신규)
-    granite.config.ts
+    apps-in-toss.config.ts
     src/
       screens/            ← 홈 · 드로우 · 결과 · 도감 · 일지 · 상점 · 마이
       shared/             ← src/data·src/lib 별칭 재노출
