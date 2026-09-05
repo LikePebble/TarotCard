@@ -1,7 +1,10 @@
 import { fileURLToPath, URL } from "node:url";
+import aitDevtools from "@apps-in-toss/devtools/unplugin";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  plugins: [aitDevtools.vite(), react()],
   resolve: {
     alias: {
       "@data": fileURLToPath(new URL("../src/data", import.meta.url)),

@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "ait dev",
-    "build": "ait build",
+    "dev": "vite --port 3000",
+    "build": "vite build && ait build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -18,6 +18,8 @@
     "react-dom": "^18"
   },
   "devDependencies": {
+    "@apps-in-toss/devtools": "latest",
+    "@vitejs/plugin-react": "^4",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "typescript": "^5.8.3",

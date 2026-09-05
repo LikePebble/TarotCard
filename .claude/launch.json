@@ -2,22 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "mockup-static",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8642"],
-      "port": 8642
-    },
-    {
-      "name": "arcana",
+      "name": "miniapp",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "port": 3000,
-      "autoPort": true
-    },
-    {
-      "name": "arcana-lan",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "-H", "0.0.0.0", "-p", "3000"],
+      "runtimeArgs": ["run", "dev", "-w", "arcana-miniapp"],
       "port": 3000
     }
   ]
