@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 토스 미니앱 워크스페이스를 세우고, 해석문 정본과 순수 로직을 웹과 공유하는 통로를 만들고, 샌드박스에서 첫 화면이 뜨는 것까지 확인한다.
+**Goal:** 토스 미니앱 워크스페이스를 세우고, 해석문 정본과 순수 로직을 웹과 공유하는 통로를 만들고, 로컬 브라우저에서 첫 화면이 뜨는 것까지 확인한다.
 
 **Architecture:** 루트 Next.js는 손대지 않는다. `miniapp/`을 npm 워크스페이스로 추가하고 `src/data`·`src/lib`를 **경로 별칭으로 참조**한다 — 파일을 옮기지 않으므로 기존 572개 테스트가 그대로 두 앱을 지킨다. 공유면의 순수성은 회귀 테스트로 고정한다.
 
@@ -35,7 +35,10 @@
 | `package.json` (수정) | `workspaces: ["miniapp"]` 한 줄만 추가 |
 | `miniapp/package.json` | 미니앱 의존성. 웹과 분리된 React 버전을 갖는다 |
 | `miniapp/tsconfig.json` | `@data/*`·`@lib/*` 경로 별칭 |
-| `miniapp/vite.config.ts` | 같은 별칭의 번들러 쪽 짝 + Vitest 설정 |
+| `miniapp/vite.config.ts` | 별칭·dedupe·플러그인. **프로덕션 빌드도 읽으므로 devDependency를 import하지 않는다** |
+| `miniapp/vitest.config.ts` | 테스트 설정만. `mergeConfig`로 vite 설정을 물려받는다 |
+| `miniapp/index.html` | Vite 진입 문서 |
+| `miniapp/src/main.tsx` | React 마운트 |
 | `miniapp/apps-in-toss.config.ts` | 콘솔 등록값(`appName`·`displayName`·`icon`·`primaryColor`) |
 | `miniapp/src/shared/shared-manifest.ts` | **미니앱이 공유하는 lib 모듈의 명시적 목록.** 공유면의 경계를 코드로 고정한다 |
 | `miniapp/src/shared/purity.test.ts` | 공유 모듈이 react/next/supabase를 끌어오지 않음을 지킨다 |
@@ -101,8 +104,8 @@ Expected: `react` 항목의 범위가 출력된다. `^18`이면 스펙 T2대로 
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "ait dev",
-    "build": "ait build",
+    "dev": "vite --port 3000",
+    "build": "vite build && ait build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -425,36 +428,97 @@ EOF
 
 ---
 
-### Task 3: 미니앱 셸 — 샌드박스에서 첫 화면
+### Task 3: 미니앱 셸 — Devtools 브라우저에서 첫 화면
 
 **Files:**
 - Create: `miniapp/apps-in-toss.config.ts`
-- Create: `miniapp/src/App.tsx`
 - Create: `miniapp/index.html`
+- Create: `miniapp/src/main.tsx`
+- Create: `miniapp/src/App.tsx`
+- Modify: `miniapp/package.json` (devtools·react 플러그인 추가)
+- Modify: `miniapp/vite.config.ts` (플러그인 등록)
 
 **Interfaces:**
-- Consumes: Task 2의 `@data/*`·`@lib/*` 별칭
-- Produces: 샌드박스에서 뜨는 최소 화면. 이후 화면 계획(계획 3)이 이 셸 위에 올라간다
+- Consumes: Task 2의 `@data/*`·`@lib/*`·`@/*` 별칭
+- Produces: 로컬 브라우저에서 뜨는 최소 화면. 이후 화면 계획이 이 셸 위에 올라간다
 
-- [ ] **Step 1: 콘솔 등록값으로 apps-in-toss.config.ts를 쓴다**
+- [ ] **Step 1: 의존성을 더한다**
 
-`appName`은 **앱인토스 콘솔에 등록한 값과 정확히 같아야 한다.** 다르면 샌드박스에서 뜨지 않는다. 값은 확인됐다 — `arcatarot`. 이 문자열을 그대로 쓰고 바꾸지 않는다.
+`miniapp/package.json`의 `devDependencies`에 추가한다(알파벳 순):
+
+```json
+"@apps-in-toss/devtools": "latest",
+"@vitejs/plugin-react": "^4",
+```
+
+설치는 컨트롤러가 한다(샌드박스에서 레지스트리가 막혀 있다).
+
+- [ ] **Step 2: apps-in-toss.config.ts를 쓴다**
+
+`appName`은 콘솔 등록값과 정확히 같아야 한다. 값은 확인됐다 — **`arcatarot`**.
+이 문자열은 딥링크 `intoss://arcatarot`의 키이기도 하므로 바꾸지 않는다.
 
 ```ts
 import { defineConfig } from "@apps-in-toss/web-framework/config";
 
 export default defineConfig({
   appName: "arcatarot",
-  displayName: "아르카 타로",
-  icon: "./public/icon.png",
-  primaryColor: "#1B1735",
-  web: { host: "0.0.0.0" },
+  brand: { primaryColor: "#1B1735" },
+  webView: {},
+  permissions: [],
+  webBundleDir: "dist",
 });
 ```
 
-- [ ] **Step 2: 공유면이 살아 있음을 보여 주는 최소 화면을 쓴다**
+`brand`에 `displayName`이나 `icon`을 넣지 않는다 — SDK 3.x에서 빠진 필드다.
 
-`miniapp/src/App.tsx`. 카드 한 장을 정본에서 읽어 그린다 — 별칭·데이터·타입이 실제로 통하는지 화면으로 확인하는 것이 목적이다.
+- [ ] **Step 3: vite.config.ts에 플러그인을 등록한다**
+
+기존 `resolve` 블록은 그대로 두고 `plugins`만 더한다.
+
+```ts
+import aitDevtools from "@apps-in-toss/devtools/unplugin";
+import react from "@vitejs/plugin-react";
+
+// defineConfig({ ... }) 안에, resolve와 나란히:
+  plugins: [aitDevtools.vite(), react()],
+```
+
+- [ ] **Step 4: 진입 파일을 만든다**
+
+`miniapp/index.html`:
+
+```html
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>아르카 타로</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+`miniapp/src/main.tsx`:
+
+```tsx
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+const container = document.getElementById("root");
+if (container) {
+  createRoot(container).render(<App />);
+}
+```
+
+- [ ] **Step 5: 공유면이 살아 있음을 보여 주는 최소 화면을 쓴다**
+
+`miniapp/src/App.tsx`. 카드 한 장을 정본에서 읽어 그린다 — 별칭·데이터·타입이
+실제로 통하는지 화면으로 확인하는 것이 목적이다.
 
 ```tsx
 import { koCards } from "@data/ko";
@@ -475,45 +539,43 @@ export default function App() {
 }
 ```
 
-- [ ] **Step 3: 타입을 확인한다**
+- [ ] **Step 6: 타입을 확인한다**
 
 ```bash
 cd miniapp && ../node_modules/.bin/tsc --noEmit
 ```
 
-Expected: 무출력. `@data/ko`나 `@lib/tickets-policy`를 못 찾으면 Task 2 Step 1의 `paths`와 `include`를 다시 본다.
+Expected: 무출력. 별칭을 못 찾으면 Task 2의 `paths`와 vite `alias`를 다시 본다.
 
-- [ ] **Step 4: 개발 서버를 띄운다**
-
-실기기 확인에는 `--host`가 필요하다 (토스 연동 가이드).
+- [ ] **Step 7: 개발 서버를 띄우고 브라우저에서 확인한다**
 
 ```bash
 cd miniapp && npm run dev
 ```
 
-Expected: 로컬 주소와 네트워크 주소가 함께 출력된다.
+**SDK 3.x부터 샌드박스 앱 설치·로그인이 필요 없다.** 출력된 localhost 주소를
+브라우저로 열고 다음 넷을 확인한다.
 
-- [ ] **Step 5: 샌드박스에서 실기기로 확인한다**
-
-토스 테스트앱(샌드박스)에서 위 네트워크 주소를 연다. **브라우저로 판정하지 않는다** — 리포 규약이자 스펙 §4다.
-
-확인할 것:
+- 우측 하단에 **AIT Devtools**가 보인다 (플러그인이 붙었다는 증거)
 - "아르카 타로" 제목이 뜬다
-- "오늘 3번까지 받을 수 있습니다" — 공유된 상수가 실제로 도달했다는 증거
-- "바보" 카드 이름과 해석문 첫 문단이 뜬다 — 정본 데이터가 도달했다는 증거
+- "오늘 3번까지 받을 수 있습니다" — 공유된 상수가 도달했다는 증거
+- "바보" 카드 이름과 해석문 첫 문단 — 정본 데이터가 도달했다는 증거
 
-세 가지가 다 보이면 공유면이 실제로 살아 있는 것이다. 하나라도 안 보이면 다음 태스크로 넘어가지 않는다.
+**콘솔 에러가 없어야 한다.** 특히 `Invalid hook call`이 보이면 React가 두 벌
+섞인 것이므로 Task 2의 `dedupe`를 다시 본다.
 
-- [ ] **Step 6: 커밋**
+넷이 다 보이면 공유면이 실제로 살아 있는 것이다. 하나라도 안 보이면 멈춘다.
+
+- [ ] **Step 8: 커밋**
 
 ```bash
 git add miniapp/
 git commit -m "$(cat <<'EOF'
-미니앱 셸을 세우고 샌드박스에서 확인한다
+미니앱 셸을 세우고 브라우저에서 확인한다
 
-첫 화면이 해석문 정본과 티켓 상수를 함께 읽는다. 별칭이 통하는지,
-정본이 실제로 도달하는지를 화면으로 확인하기 위해서다. 타입만
-통과하고 실기기에서 비어 보이는 상태로 다음 단계에 들어가지 않는다.
+첫 화면이 해석문 정본과 티켓 상수를 함께 읽는다. 별칭이 통하는지, 정본이
+실제로 도달하는지를 화면으로 확인하기 위해서다. 타입만 통과하고 화면에서
+비어 보이는 상태로 다음 단계에 들어가지 않는다.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 EOF
@@ -528,7 +590,7 @@ EOF
 
 1. `./node_modules/.bin/tsc --noEmit` 무출력 + `./node_modules/.bin/vitest run` **572개 그대로 통과** (웹 무회귀)
 2. `miniapp`에서 `vitest run` 통과 (공유면 순수성 + 별칭 동작)
-3. **샌드박스 실기기**에서 카드 이름·해석문·하루 3회가 모두 보임
+3. **로컬 브라우저**(AIT Devtools 표시)에서 카드 이름·해석문·하루 3회가 모두 보이고 콘솔 에러가 없음
 
 ## 후속 계획
 

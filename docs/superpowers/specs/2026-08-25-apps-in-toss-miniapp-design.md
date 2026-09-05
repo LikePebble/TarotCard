@@ -32,7 +32,7 @@ SEO는 미니앱에서 의미를 잃는다. 카드 상세 78쪽 색인은 **웹 
 | # | 결정 | 값 |
 |---|---|---|
 | T1 | 코드 배치 | **무이동 워크스페이스.** 루트 Next.js는 그대로 두고 `miniapp/`만 추가한다. `src/data`·`src/lib`는 별칭으로 참조하고 **파일을 옮기지 않는다.** 해석문 정본이 한 벌로 남고 기존 572개 테스트가 이동 없이 두 앱을 지킨다 |
-| T2 | 프레임워크 | 콘솔 `appName`은 **`arcatarot`**(2026-08-26 확인). `@apps-in-toss/web-framework@3.1.1` + `@toss/tds-mobile`·`@toss/tds-mobile-ait`(2.5.1), `@emotion/react@^11`, **React 18**(실측: tds-mobile 2.5.1 peer가 19 미지원). 설정 파일은 ~~`granite.config.ts`~~ **→ 2026-08-26 정정: `apps-in-toss.config.ts`.** CLI 3.1.1이 탐색하는 이름이 이것이고 `granite.config`는 마이그레이션 안내에만 남은 레거시다. CLI 바이너리도 `granite`가 아니라 **`ait`** 하나뿐이다 |
+| T2 | 프레임워크 | 콘솔 `appName`은 **`arcatarot`**(딥링크 `intoss://arcatarot`의 키이기도 하다). `@apps-in-toss/web-framework@3.1.1`, `@toss/tds-mobile`·`@toss/tds-mobile-ait`, `@emotion/react@^11`, **React 18**. 설정 파일은 ~~`granite.config.ts`~~ **→ `apps-in-toss.config.ts`** (3.x에서 개명). 스크립트는 ~~`ait dev`/`ait build`~~ **→ `dev: "vite ..."`, `build: "vite build && ait build"`** — `ait`는 번들러를 대체하지 않고 빌드 뒤에 덧붙는 단계다. §3.6 참조 |
 | T3 | 인증 | **토스 로그인.** 클라이언트는 `appLogin()`으로 인가 코드만 받는다. 토큰 교환·사용자 정보 조회·복호화는 **반드시 서버**에서 한다 |
 | T4 | 수집 정보 | **`userKey`만 쓴다.** `ci`·`name`·`phone`·`birthday`·`gender`는 **받지 않는다.** 타로 해석에 쓰이지 않는 정보이고, 받는 순간 복호화 키 관리·처리방침·심사 부담이 모두 늘어난다 |
 | T5 | 계정 매핑 | Supabase에 **`(app_id, user_key)` 복합키**로 매핑한다. `userKey`는 앱 단위 식별자라 앱이 다르면 같은 사람도 값이 다르다 — 단독 primary key로 쓰지 않는다 |
@@ -44,6 +44,8 @@ SEO는 미니앱에서 의미를 잃는다. 카드 상세 78쪽 색인은 **웹 
 | T11 | 자산 | 클래식 78장(3.5MB)만 번들에 넣는다. 프리미엄 덱 3개(각 11~15MB)는 **구매 후 CDN 다운로드**. 토스 문서가 "최소 리소스만 번들, 대용량은 외부 스토리지" 를 권한다 |
 | T12 | 결제 | **일회성 구매(`createOneTimePurchaseOrder`)**. 구독은 쓰지 않는다. 디지털 상품이므로 IAP만 허용되고 외부 결제는 불가 |
 | T13 | SEO | **범위 밖.** 메타데이터·구조화 데이터·사이트맵은 미니앱에 넣지 않는다 |
+| T14 | 저장소 | **`localStorage`를 쓰지 않는다.** SDK 3.x는 기존 localStorage 데이터에 접근하지 못하며 `Storage` API를 쓰라고 명시한다. 웹의 `store.ts`가 localStorage 기반이므로 **미니앱 상태 저장은 공유하지 않고 따로 만든다** |
+| T15 | CORS | 파트너 서버(`/api/toss/*`)는 **`https://arcatarot.web.tossmini.com`**(운영)과 **`https://arcatarot.private-web.tossmini.com`**(콘솔 QR 테스트) 두 오리진을 허용해야 한다. 등록하지 않으면 로그인·결제 호출이 차단된다 |
 
 ## 3. 구조
 
@@ -160,6 +162,36 @@ createOneTimePurchaseOrder()  → 결제창
 18이다. 미니앱이 `@types/react@^18`·`@types/react-dom@^18`을 직접 선언해야
 거짓 오류와 놓친 오류가 동시에 나는 일을 막는다.
 
+### 3.6 SDK 3.x 설정과 스크립트 (2026-08-26 공식 문서 확인)
+
+`apps-in-toss.config.ts`:
+
+```ts
+import { defineConfig } from "@apps-in-toss/web-framework/config";
+
+export default defineConfig({
+  appName: "arcatarot",
+  brand: { primaryColor: "#1B1735" },
+  webView: {},
+  permissions: [],
+  webBundleDir: "dist",
+});
+```
+
+2.x에서 바뀐 것 — `brand`에서 `displayName`·`icon`이 **빠졌고**, `webViewProps`가
+`webView`로, `outdir`이 `webBundleDir`로 바뀌었다. `web.commands` 블록은 사라지고
+`package.json` 스크립트로 옮겨졌다.
+
+```json
+"dev": "vite --port 3000",
+"build": "vite build && ait build"
+```
+
+**롤백 불가.** 3.x 번들을 출시하면 2.x로 되돌릴 수 없다.
+
+⚠️ 문서는 3.x에 **TDS 2.4.1**을 지정하는데 설치된 것은 **2.5.1**이다. 더 최신이라
+대개 무해하지만 문서가 버전을 못 박았으므로 §6 U2로 남긴다.
+
 ## 4. 검증 방법
 
 착수 전에 확인한 것 — 아래는 모두 이 환경에서 실제로 실행 가능하다.
@@ -168,8 +200,8 @@ createOneTimePurchaseOrder()  → 결제창
 |---|---|
 | 공유 코어 | `./node_modules/.bin/tsc --noEmit` + `./node_modules/.bin/vitest run` (기존 572개가 두 앱을 함께 지킨다) |
 | 미니앱 로직 | 순수 로직만 `*.test.ts`. **React 컴포넌트는 유닛테스트하지 않는다**(리포 규약) |
-| 미니앱 화면 | **토스 샌드박스 테스트앱에서 실기기 확인.** 브라우저나 정적 HTML로 판정하지 않는다 |
-| IAP | 샌드박스 3종 필수 — ①결제 성공 ②결제 성공 + 서버 지급 실패 ③30초 초과 |
+| 미니앱 화면 | **AIT Devtools를 띄운 로컬 브라우저에서 확인.** SDK 3.x부터 샌드박스 앱 설치·로그인이 필요 없다. 정적 HTML로는 판정하지 않고 실제로 렌더된 화면과 상호작용으로 본다 |
+| IAP | 3종 필수 — ①결제 성공 ②결제 성공 + 서버 지급 실패 ③30초 초과. 최종 확인은 콘솔 업로드 후 토스앱에서 한다 |
 | 출시 게이트 | [비게임 출시 가이드](https://developers-apps-in-toss.toss.im/checklist/app-nongame.md) 8개 카테고리 대조 + `docs/release/pre-deployment-checklist.md` |
 
 번들 크기는 빌드마다 확인한다. 100MB는 압축 해제 기준이다.
@@ -196,6 +228,7 @@ createOneTimePurchaseOrder()  → 결제창
 | ~~U2~~ | ~~타로 카테고리 심사 가부~~ | **→ 2026-08-25 닫힘.** 앱 정보 통과 확인 |
 | ~~U3~~ | ~~Vercel에서 mTLS 클라이언트 인증서~~ | **→ 2026-08-25 닫힘.** 실증 완료 (§3.4) |
 | ~~U4~~ | ~~React 18 고정 요구~~ | **→ 2026-08-26 닫힘. 18로 확정.** tds-mobile 2.5.1 peer가 `^16.8.3 \|\| ^17 \|\| ^18`이라 19를 받지 않는다 |
+| U2 | **TDS 버전 2.4.1 vs 2.5.1** | 3.x 마이그레이션 문서가 `@toss/tds-mobile`·`@toss/tds-mobile-ait`를 **2.4.1**로 지정한다. 설치된 것은 2.5.1이다. 화면을 붙이기 전에 확인이 필요하다 |
 | U5 | 사업자 업종 일치 | 등록 진행 중. 업종이 미니앱 카테고리와 맞아야 출시된다. 부가가치세 면세 사업자는 등록 불가 |
 
 ## 7. 리드타임
@@ -205,3 +238,4 @@ createOneTimePurchaseOrder()  → 결제창
 - **사업자 등록** — 인앱 광고·인앱 결제·토스페이·프로모션·비즈 월렛·**토스 로그인**을 쓰려면 필수. 검토 영업일 1~2일. IAP는 토스 로그인이 선행 조건이라 셋이 한 덩어리다
 - **검수** — 영업일 최대 3일, 카테고리에 따라 7일 이상. 한 번에 한 버전만 제출
 - **번들** — `.ait`, 압축 해제 100MB 이하
+- **롤백 불가** — SDK 3.x 번들을 한 번 출시하면 2.x로 되돌릴 수 없다. 콘솔 QR 테스트를 충분히 거친 뒤 출시한다
