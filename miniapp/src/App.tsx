@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FocusId } from "@data/focus";
 import { localDateOf } from "@lib/period";
+import Collection from "./screens/Collection";
 import Home from "./screens/Home";
 import Draw from "./screens/Draw";
 import Result from "./screens/Result";
@@ -10,6 +11,7 @@ import type { MiniReading, Orientation } from "./store/types";
 
 type View =
   | { name: "home" }
+  | { name: "collection" }
   | { name: "draw"; focus: FocusId }
   | { name: "result"; reading: MiniReading };
 
@@ -46,9 +48,19 @@ export default function App() {
         slug={view.reading.slug}
         orientation={view.reading.orientation}
         focus={view.reading.focus}
+        journal={store.journal[view.reading.localDate] ?? ""}
+        onJournal={(text) =>
+          update((prev) => ({
+            ...prev,
+            journal: { ...prev.journal, [view.reading.localDate]: text },
+          }))
+        }
         onHome={() => setView({ name: "home" })}
       />
     );
+  }
+  if (view.name === "collection") {
+    return <Collection store={store} onHome={() => setView({ name: "home" })} />;
   }
   return (
     <Home
@@ -56,6 +68,7 @@ export default function App() {
       ready={ready}
       onPickDeck={(deckId) => update((prev) => ({ ...prev, deckId }))}
       onStart={start}
+      onCollection={() => setView({ name: "collection" })}
     />
   );
 }

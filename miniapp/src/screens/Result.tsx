@@ -2,6 +2,7 @@ import { koCards } from "@data/ko";
 import { focusParagraphOf, FOCUS_OPTIONS } from "@data/focus";
 import type { FocusId } from "@data/focus";
 import type { Orientation } from "../store/types";
+import Journal from "./Journal";
 
 const REVERSED_NOTE =
   "역방향은 본래 의미가 약해지거나 안으로 향하고, 때로 지나치게 드러난 상태로 읽습니다.";
@@ -10,10 +11,12 @@ type Props = {
   slug: string;
   orientation: Orientation;
   focus: FocusId;
+  journal: string;
+  onJournal: (text: string) => void;
   onHome: () => void;
 };
 
-export default function Result({ slug, orientation, focus, onHome }: Props) {
+export default function Result({ slug, orientation, focus, journal, onJournal, onHome }: Props) {
   const card = koCards[slug];
   const label = FOCUS_OPTIONS.find((option) => option.id === focus)?.label ?? "";
   const paragraph = focusParagraphOf(focus, slug);
@@ -34,6 +37,7 @@ export default function Result({ slug, orientation, focus, onHome }: Props) {
           <p>{paragraph}</p>
         </>
       ) : null}
+      <Journal initial={journal} onSave={onJournal} />
       <button onClick={onHome} style={{ marginTop: 24, padding: 12 }}>
         처음으로
       </button>

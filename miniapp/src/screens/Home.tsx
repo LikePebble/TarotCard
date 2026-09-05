@@ -9,9 +9,10 @@ type Props = {
   ready: boolean;
   onPickDeck: (deckId: string) => void;
   onStart: (focus: FocusId) => void;
+  onCollection: () => void;
 };
 
-export default function Home({ store, ready, onPickDeck, onStart }: Props) {
+export default function Home({ store, ready, onPickDeck, onStart, onCollection }: Props) {
   const now = new Date();
   const remaining = remainingDraws(store, now);
   const used = usedFocusesOn(store, now);
@@ -57,6 +58,9 @@ export default function Home({ store, ready, onPickDeck, onStart }: Props) {
         })}
       </div>
       {ready && remaining === 0 ? <p>자정이 지나면 다시 열립니다</p> : null}
+      <button onClick={onCollection} style={{ marginTop: 24, padding: 12 }}>
+        도감 보기
+      </button>
     </main>
   );
 }
