@@ -12,7 +12,8 @@
     "types": ["vitest/globals"],
     "paths": {
       "@data/*": ["../src/data/*"],
-      "@lib/*": ["../src/lib/*"]
+      "@lib/*": ["../src/lib/*"],
+      "@/*": ["../src/*"]
     }
   },
   "include": ["src", "vite.config.ts", "apps-in-toss.config.ts"]
