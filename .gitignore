@@ -13,3 +13,6 @@ next-env.d.ts
 supabase/.temp/
 
 .scratch/
+
+# 미니앱 빌드 산출물 (vite build && ait build)
+miniapp/dist/
