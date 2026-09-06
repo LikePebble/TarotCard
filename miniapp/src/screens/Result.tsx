@@ -5,12 +5,14 @@ import { reversedCards } from "@data/reversed";
 import { reversedFocusParagraphOf } from "@data/reversed-focus";
 import type { FocusId } from "@data/focus";
 import type { Orientation } from "../store/types";
+import CardArt from "../art/CardArt";
 import Journal from "./Journal";
 
 const REVERSED_NOTE =
   "역방향은 본래 의미가 약해지거나 안으로 향하고, 때로 지나치게 드러난 상태로 읽습니다. 위 해석에서 어느 흐름이 늦어지거나 눌려 있는지 살펴볼 수 있습니다.";
 
 type Props = {
+  deckId: string;
   slug: string;
   orientation: Orientation;
   focus: FocusId;
@@ -19,7 +21,15 @@ type Props = {
   onHome: () => void;
 };
 
-export default function Result({ slug, orientation, focus, journal, onJournal, onHome }: Props) {
+export default function Result({
+  deckId,
+  slug,
+  orientation,
+  focus,
+  journal,
+  onJournal,
+  onHome,
+}: Props) {
   const card = koCards[slug];
   const label = FOCUS_OPTIONS.find((option) => option.id === focus)?.label ?? "";
   if (!card) {
@@ -46,6 +56,14 @@ export default function Result({ slug, orientation, focus, journal, onJournal, o
 
   return (
     <main>
+      <div style={{ display: "flex", justifyContent: "center", padding: "16px 24px 0" }}>
+        <CardArt
+          deckId={deckId}
+          slug={slug}
+          reversed={orientation === "reversed"}
+          width={180}
+        />
+      </div>
       <Top
         subtitleTop={
           <Top.SubtitleParagraph size={13}>

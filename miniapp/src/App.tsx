@@ -42,6 +42,7 @@ export default function App() {
   if (view.name === "draw") {
     return (
       <Draw
+        deckId={store.deckId}
         onPick={(slug, orientation) => record(view.focus, slug, orientation)}
         onBack={() => setView({ name: "home" })}
       />
@@ -50,6 +51,7 @@ export default function App() {
   if (view.name === "result") {
     return (
       <Result
+        deckId={view.reading.deckId}
         slug={view.reading.slug}
         orientation={view.reading.orientation}
         focus={view.reading.focus}
