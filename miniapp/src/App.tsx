@@ -40,7 +40,12 @@ export default function App() {
   }
 
   if (view.name === "draw") {
-    return <Draw onPick={(slug, orientation) => record(view.focus, slug, orientation)} />;
+    return (
+      <Draw
+        onPick={(slug, orientation) => record(view.focus, slug, orientation)}
+        onBack={() => setView({ name: "home" })}
+      />
+    );
   }
   if (view.name === "result") {
     return (
@@ -55,6 +60,7 @@ export default function App() {
             journal: { ...prev.journal, [view.reading.localDate]: text },
           }))
         }
+        key={view.reading.localDate}
         onHome={() => setView({ name: "home" })}
       />
     );

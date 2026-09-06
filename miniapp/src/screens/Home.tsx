@@ -29,6 +29,7 @@ export default function Home({ store, ready, onPickDeck, onStart, onCollection }
           .map((deck) => (
             <button
               key={deck.id}
+              disabled={!ready}
               onClick={() => onPickDeck(deck.id)}
               aria-pressed={store.deckId === deck.id}
               style={{ padding: "8px 12px" }}

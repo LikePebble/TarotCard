@@ -21,4 +21,11 @@ export const SHARED_LIB_MODULES = [
   "tickets-policy",
 ] as const;
 
-export const SHARED_DATA_MODULES = ["ko", "cards", "decks", "focus"] as const;
+export const SHARED_DATA_MODULES = [
+  "ko",
+  "cards",
+  "decks",
+  "focus",
+  "reversed",
+  "reversed-focus",
+] as const;
