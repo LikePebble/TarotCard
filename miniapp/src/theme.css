@@ -1,0 +1,98 @@
+/*
+ * 아르카의 얼굴.
+ *
+ * 값은 웹 `src/app/globals.css`의 `@theme`에서 그대로 가져왔다. 여기서 새로
+ * 정하지 않는다 — 두 앱이 같은 서비스로 보여야 한다.
+ */
+
+/* 해석문 서체. 한글 전체를 번들하면 2.8MB라 웹과 같이 구글 폰트에서 받는다.
+   못 받으면 아래 fallback(Chosun)으로 떨어진다. 서체가 늦어도 글은 읽힌다. */
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap");
+
+@font-face {
+  font-family: "Heir of Light";
+  src: url("../../src/fonts/HeirofLight-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Heir of Light";
+  src: url("../../src/fonts/HeirofLight-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chosun Centennial";
+  src: url("../../src/fonts/Chosun-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink-0: #14110d;
+  --ink-1: #1a1611;
+  --ink-2: #221d16;
+  --gold: #c9a24b;
+  --gold-soft: #e0c078;
+  --cream: #ece5d8;
+  --muted: #9a8f7c;
+  --body: #c8bfae;
+  --line: rgba(236, 229, 216, 0.1);
+  --line-gold: rgba(201, 162, 75, 0.35);
+
+  --font-display: "Heir of Light", serif;
+  --font-ui: "Chosun Centennial", "Nanum Myeongjo", serif;
+  --font-reading: "Nanum Myeongjo", "Chosun Centennial", serif;
+
+  /* 화면 여백. 웹 main의 padding과 같다. */
+  --screen-pad-x: 24px;
+
+  color-scheme: dark;
+}
+
+/* TDS 프로바이더가 전역 스타일을 런타임에 주입한다. 같은 선택자면 나중에
+   들어온 쪽이 이기므로, 여기서는 한 단계 더 구체적인 선택자를 쓴다. */
+html,
+html body,
+#root {
+  background: var(--ink-0);
+}
+
+html body {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-ui);
+  line-height: 1.6;
+  /* 한글이 단어 중간에서 끊기지 않게 한다. 웹과 같은 규칙이다. */
+  word-break: keep-all;
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+html body h1,
+html body h2,
+html body h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+/*
+ * 카드 아트 보호 (부분적). 웹 globals.css의 같은 이름 규칙을 옮겼다.
+ *
+ * 완전히 막을 수는 없다 — 그리려면 원본을 받아야 하고 화면은 스크린샷으로
+ * 잡힌다. 막는 것은 손이 가장 덜 가는 경로뿐이다: 길게 눌러 "이미지 저장",
+ * 끌어놓기, 텍스트처럼 긁기. 웹뷰에서는 길게 누르기가 그 경로다.
+ */
+.art-guard {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

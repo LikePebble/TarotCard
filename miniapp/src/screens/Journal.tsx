@@ -1,5 +1,5 @@
-import { Button, TextArea } from "@toss/tds-mobile";
 import { useState } from "react";
+import { GoldButton } from "../ui/Screen";
 
 type Props = {
   initial: string;
@@ -11,40 +11,58 @@ export default function Journal({ initial, onSave }: Props) {
   const [saved, setSaved] = useState<boolean | null>(null);
 
   return (
-    <section style={{ marginTop: 32 }}>
-      <h2 id="journal-heading" style={{ fontSize: 16 }}>
+    <section style={{ marginTop: 36, borderTop: "1px solid var(--line)", paddingTop: 24 }}>
+      <h2 id="journal-heading" style={{ fontSize: 15 }}>
         오늘 마음에 남은 것을 한 줄 적어 보세요
       </h2>
-      <TextArea
-        variant="box"
+      <textarea
         aria-labelledby="journal-heading"
         value={text}
         onChange={(event) => {
           setText(event.target.value);
           setSaved(null);
         }}
+        rows={3}
         maxLength={200}
+        style={{
+          width: "100%",
+          boxSizing: "border-box",
+          marginTop: 10,
+          padding: 12,
+          borderRadius: 12,
+          border: "1px solid var(--line)",
+          background: "var(--ink-1)",
+          color: "var(--cream)",
+          fontFamily: "var(--font-reading)",
+          fontSize: 15,
+          lineHeight: "24px",
+          resize: "vertical",
+        }}
       />
-      <Button
-        size="medium"
-        variant="weak"
+      <GoldButton
         onClick={async () => {
           const trimmed = text.trim();
           setText(trimmed);
           setSaved(await onSave(trimmed));
         }}
-        style={{ marginTop: 8 }}
+        style={{ marginTop: 12 }}
       >
         저장
-      </Button>
+      </GoldButton>
       {saved === true ? (
-        <span style={{ marginLeft: 8, opacity: 0.7 }}>저장했습니다</span>
+        <p style={noteStyle}>저장했습니다</p>
       ) : saved === false ? (
-        <span style={{ marginLeft: 8, opacity: 0.7 }}>이 기기에 저장하지 못했습니다</span>
+        <p style={noteStyle}>이 기기에 저장하지 못했습니다</p>
       ) : null}
-      <p style={{ fontSize: 13, opacity: 0.7 }}>
+      <p style={noteStyle}>
         나중에 이 카드를 다시 만나면, 오늘 적은 마음도 함께 돌아볼 수 있습니다.
       </p>
     </section>
   );
 }
+
+const noteStyle = {
+  margin: "10px 0 0",
+  fontSize: 13,
+  color: "var(--muted)",
+} as const;

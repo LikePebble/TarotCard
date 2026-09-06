@@ -1,9 +1,9 @@
-import { Button, Top } from "@toss/tds-mobile";
 import { useState } from "react";
 import { cards } from "@data/cards";
-import { CardBack } from "../art/CardArt";
 import { pickOrientations, secureRand } from "@lib/orientation";
+import { CardBack } from "../art/CardArt";
 import type { Orientation } from "../store/types";
+import Screen, { QuietButton } from "../ui/Screen";
 
 const SPREAD = 7;
 
@@ -17,26 +17,31 @@ export default function Draw({ deckId, onPick, onBack }: Props) {
   const pool = useShuffledSlugs();
 
   return (
-    <main>
-      <Top title={<Top.TitleParagraph size={22}>한 장을 고르세요</Top.TitleParagraph>} />
-      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", padding: "16px 24px 0" }}>
+    <Screen title="한 장을 고르세요">
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(96px, 1fr))",
+          gap: 12,
+          marginTop: 24,
+        }}
+      >
         {pool.map((slug, index) => (
           <button
             key={slug}
+            type="button"
             aria-label={`카드 뒷면 ${index + 1}`}
             onClick={() => onPick(slug, pickOrientations(1, secureRand)[0])}
             style={{ padding: 0, border: "none", background: "none", cursor: "pointer" }}
           >
-            <CardBack deckId={deckId} width={56} />
+            <CardBack deckId={deckId} width="100%" />
           </button>
         ))}
       </div>
-      <div style={{ padding: "24px 24px 0" }}>
-        <Button display="block" variant="weak" onClick={onBack}>
-          돌아가기
-        </Button>
-      </div>
-    </main>
+      <QuietButton onClick={onBack} style={{ marginTop: 32 }}>
+        돌아가기
+      </QuietButton>
+    </Screen>
   );
 }
 

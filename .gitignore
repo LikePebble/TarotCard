@@ -16,3 +16,4 @@ supabase/.temp/
 
 # 미니앱 빌드 산출물 (vite build && ait build)
 miniapp/dist/
+miniapp/*.ait

@@ -58,6 +58,8 @@ export default function CardArt({ deckId, slug, reversed, lazy, width = "100%" }
     <img
       src={artUrl(deckId, card)}
       alt={name}
+      className="art-guard"
+      draggable={false}
       loading={lazy ? "lazy" : undefined}
       onError={() => setFailed(true)}
       style={{
@@ -96,6 +98,8 @@ export function CardBack({ deckId, width = 56 }: { deckId: string; width?: numbe
     <img
       src={src}
       alt=""
+      className="art-guard"
+      draggable={false}
       onError={() => setFailed(true)}
       style={{ ...frame, width, objectFit: "cover" }}
     />
