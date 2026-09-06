@@ -1,3 +1,4 @@
+import { Button, TextArea } from "@toss/tds-mobile";
 import { useState } from "react";
 
 type Props = {
@@ -14,26 +15,28 @@ export default function Journal({ initial, onSave }: Props) {
       <h2 id="journal-heading" style={{ fontSize: 16 }}>
         오늘 마음에 남은 것을 한 줄 적어 보세요
       </h2>
-      <textarea
+      <TextArea
+        variant="box"
         aria-labelledby="journal-heading"
         value={text}
         onChange={(event) => {
           setText(event.target.value);
-          setSaved(false);
+          setSaved(null);
         }}
-        rows={3}
-        style={{ width: "100%", padding: 8, fontSize: 15 }}
+        maxLength={200}
       />
-      <button
+      <Button
+        size="medium"
+        variant="weak"
         onClick={async () => {
           const trimmed = text.trim();
           setText(trimmed);
           setSaved(await onSave(trimmed));
         }}
-        style={{ marginTop: 8, padding: "8px 16px" }}
+        style={{ marginTop: 8 }}
       >
         저장
-      </button>
+      </Button>
       {saved === true ? (
         <span style={{ marginLeft: 8, opacity: 0.7 }}>저장했습니다</span>
       ) : saved === false ? (

@@ -1,3 +1,4 @@
+import { Button, Top } from "@toss/tds-mobile";
 import { koCards } from "@data/ko";
 import { focusParagraphOf, FOCUS_OPTIONS } from "@data/focus";
 import { reversedCards } from "@data/reversed";
@@ -23,12 +24,14 @@ export default function Result({ slug, orientation, focus, journal, onJournal, o
   const label = FOCUS_OPTIONS.find((option) => option.id === focus)?.label ?? "";
   if (!card) {
     return (
-      <main style={{ padding: 20, lineHeight: 1.8 }}>
-        <h1 style={{ fontSize: 22 }}>{slug}</h1>
-        <p>이 카드를 찾을 수 없습니다.</p>
-        <button onClick={onHome} style={{ marginTop: 24, padding: 12 }}>
-          처음으로
-        </button>
+      <main>
+        <Top title={<Top.TitleParagraph size={22}>{slug}</Top.TitleParagraph>} />
+        <div style={{ padding: "0 24px", lineHeight: 1.8 }}>
+          <p>이 카드를 찾을 수 없습니다.</p>
+          <Button display="block" variant="weak" onClick={onHome} style={{ marginTop: 24 }}>
+            처음으로
+          </Button>
+        </div>
       </main>
     );
   }
@@ -42,32 +45,38 @@ export default function Result({ slug, orientation, focus, journal, onJournal, o
       : focusParagraphOf(focus, slug);
 
   return (
-    <main style={{ padding: 20, lineHeight: 1.8 }}>
-      <p style={{ opacity: 0.7 }}>
-        {label} · {orientation === "reversed" ? "역방향" : "정방향"}
-      </p>
-      <h1 style={{ fontSize: 22 }}>{card.nameKo}</h1>
-      {paragraphs.map((description, index) => (
-        <p key={`${slug}-desc-${index}`}>{description}</p>
-      ))}
-      {orientation === "reversed" ? (
-        <details>
-          <summary>정방향 해석 보기</summary>
-          {uprightParagraphs.map((description, index) => (
-            <p key={`${slug}-upright-${index}`}>{description}</p>
-          ))}
-        </details>
-      ) : null}
-      {paragraph ? (
-        <>
-          <h2 style={{ fontSize: 16, marginTop: 24 }}>{label}</h2>
-          <p>{paragraph}</p>
-        </>
-      ) : null}
-      <Journal initial={journal} onSave={onJournal} />
-      <button onClick={onHome} style={{ marginTop: 24, padding: 12 }}>
-        처음으로
-      </button>
+    <main>
+      <Top
+        subtitleTop={
+          <Top.SubtitleParagraph size={13}>
+            {label} · {orientation === "reversed" ? "역방향" : "정방향"}
+          </Top.SubtitleParagraph>
+        }
+        title={<Top.TitleParagraph size={22}>{card.nameKo}</Top.TitleParagraph>}
+      />
+      <div style={{ padding: "0 24px", lineHeight: 1.8 }}>
+        {paragraphs.map((description, index) => (
+          <p key={`${slug}-desc-${index}`}>{description}</p>
+        ))}
+        {orientation === "reversed" ? (
+          <details>
+            <summary>정방향 해석 보기</summary>
+            {uprightParagraphs.map((description, index) => (
+              <p key={`${slug}-upright-${index}`}>{description}</p>
+            ))}
+          </details>
+        ) : null}
+        {paragraph ? (
+          <>
+            <h2 style={{ fontSize: 16, marginTop: 24 }}>{label}</h2>
+            <p>{paragraph}</p>
+          </>
+        ) : null}
+        <Journal initial={journal} onSave={onJournal} />
+        <Button display="block" variant="weak" onClick={onHome} style={{ marginTop: 24 }}>
+          처음으로
+        </Button>
+      </div>
     </main>
   );
 }

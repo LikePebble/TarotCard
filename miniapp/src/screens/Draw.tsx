@@ -1,3 +1,4 @@
+import { Button, Top } from "@toss/tds-mobile";
 import { useState } from "react";
 import { cards } from "@data/cards";
 import { pickOrientations, secureRand } from "@lib/orientation";
@@ -14,9 +15,9 @@ export default function Draw({ onPick, onBack }: Props) {
   const pool = useShuffledSlugs();
 
   return (
-    <main style={{ padding: 20 }}>
-      <h1 style={{ fontSize: 18 }}>한 장을 고르세요</h1>
-      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 16 }}>
+    <main>
+      <Top title={<Top.TitleParagraph size={22}>한 장을 고르세요</Top.TitleParagraph>} />
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", padding: "16px 24px 0" }}>
         {pool.map((slug, index) => (
           <button
             key={slug}
@@ -26,9 +27,11 @@ export default function Draw({ onPick, onBack }: Props) {
           />
         ))}
       </div>
-      <button onClick={onBack} style={{ marginTop: 24, padding: 12 }}>
-        돌아가기
-      </button>
+      <div style={{ padding: "24px 24px 0" }}>
+        <Button display="block" variant="weak" onClick={onBack}>
+          돌아가기
+        </Button>
+      </div>
     </main>
   );
 }

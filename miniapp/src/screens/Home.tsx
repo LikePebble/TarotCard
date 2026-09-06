@@ -1,3 +1,4 @@
+import { Button, ListRow, Top } from "@toss/tds-mobile";
 import { decks } from "@data/decks";
 import { FOCUS_OPTIONS } from "@data/focus";
 import type { FocusId } from "@data/focus";
@@ -18,50 +19,74 @@ export default function Home({ store, ready, onPickDeck, onStart, onCollection }
   const used = usedFocusesOn(store, now);
 
   return (
-    <main style={{ padding: 20, lineHeight: 1.7 }}>
-      <h1 style={{ fontSize: 22 }}>아르카 타로</h1>
-      <p>{ready ? `오늘 ${remaining}번 더 받을 수 있습니다` : " "}</p>
+    <main>
+      <Top
+        title={<Top.TitleParagraph size={22}>아르카 타로</Top.TitleParagraph>}
+        subtitleBottom={
+          <Top.SubtitleParagraph size={15}>
+            {ready ? `오늘 ${remaining}번 더 받을 수 있습니다` : " "}
+          </Top.SubtitleParagraph>
+        }
+      />
 
-      <h2 style={{ fontSize: 16, marginTop: 24 }}>덱</h2>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {decks
-          .filter((deck) => deck.active)
-          .map((deck) => (
-            <button
-              key={deck.id}
-              disabled={!ready}
-              onClick={() => onPickDeck(deck.id)}
-              aria-pressed={store.deckId === deck.id}
-              style={{ padding: "8px 12px" }}
-            >
-              {deck.nameKo}
-            </button>
-          ))}
-      </div>
+      <section style={{ padding: "0 24px", marginTop: 24 }}>
+        <h2 style={{ fontSize: 16 }}>덱</h2>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {decks
+            .filter((deck) => deck.active)
+            .map((deck) => (
+              <Button
+                key={deck.id}
+                size="small"
+                variant={store.deckId === deck.id ? "fill" : "weak"}
+                disabled={!ready}
+                onClick={() => onPickDeck(deck.id)}
+                aria-pressed={store.deckId === deck.id}
+              >
+                {deck.nameKo}
+              </Button>
+            ))}
+        </div>
+      </section>
 
-      <h2 style={{ fontSize: 16, marginTop: 24 }}>무엇을 볼까요</h2>
-      <div style={{ display: "grid", gap: 8 }}>
-        {FOCUS_OPTIONS.map((focus) => {
-          const open = canDraw(store, now, focus.id);
-          return (
-            <button
-              key={focus.id}
-              disabled={!ready || !open}
-              onClick={() => onStart(focus.id)}
-              style={{ padding: 12, textAlign: "left" }}
-            >
-              <strong>{focus.label}</strong>
-              <span style={{ display: "block", fontSize: 13, opacity: 0.7 }}>
-                {used.has(focus.id) ? "오늘 이미 보셨습니다 · 다시 보기" : focus.desc}
-              </span>
-            </button>
-          );
-        })}
+      <section style={{ marginTop: 24 }}>
+        <h2 style={{ fontSize: 16, padding: "0 24px" }}>무엇을 볼까요</h2>
+        <div>
+          {FOCUS_OPTIONS.map((focus) => {
+            const blocked = !ready || !canDraw(store, now, focus.id);
+            return (
+              <ListRow
+                // ListRow의 disabled는 스타일만 바꾼다. 실제 버튼에는 닿지 않아
+                // 막힌 주제도 눌리므로, 막혔으면 버튼으로 만들지 않는다.
+                as={blocked ? "div" : "button"}
+                key={focus.id}
+                disabled={blocked}
+                aria-disabled={blocked || undefined}
+                onClick={blocked ? undefined : () => onStart(focus.id)}
+                withTouchEffect={!blocked}
+                arrowType={blocked ? undefined : "right"}
+                style={{ width: "100%", textAlign: "left" }}
+                contents={
+                  <ListRow.Texts
+                    type="2RowTypeA"
+                    top={focus.label}
+                    bottom={
+                      used.has(focus.id) ? "오늘 이미 보셨습니다 · 다시 보기" : focus.desc
+                    }
+                  />
+                }
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <div style={{ padding: "0 24px", marginTop: 24 }}>
+        {ready && remaining === 0 ? <p>자정이 지나면 다시 열립니다</p> : null}
+        <Button display="block" variant="weak" onClick={onCollection}>
+          도감 보기
+        </Button>
       </div>
-      {ready && remaining === 0 ? <p>자정이 지나면 다시 열립니다</p> : null}
-      <button onClick={onCollection} style={{ marginTop: 24, padding: 12 }}>
-        도감 보기
-      </button>
     </main>
   );
 }

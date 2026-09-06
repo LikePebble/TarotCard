@@ -1,3 +1,4 @@
+import { Button, Top } from "@toss/tds-mobile";
 import { cards } from "@data/cards";
 import { koCards } from "@data/ko";
 import type { MiniStore } from "../store/types";
@@ -8,12 +9,24 @@ export default function Collection({ store, onHome }: Props) {
   const met = new Set(store.readings.map((reading) => reading.slug));
 
   return (
-    <main style={{ padding: 20 }}>
-      <h1 style={{ fontSize: 20 }}>도감</h1>
-      <p style={{ opacity: 0.7 }}>
-        만난 카드 {met.size}장 · 전체 {cards.length}장
-      </p>
-      <ul style={{ display: "grid", gap: 4, listStyle: "none", padding: 0, marginTop: 16 }}>
+    <main>
+      <Top
+        title={<Top.TitleParagraph size={22}>도감</Top.TitleParagraph>}
+        subtitleBottom={
+          <Top.SubtitleParagraph size={15}>
+            만난 카드 {met.size}장 · 전체 {cards.length}장
+          </Top.SubtitleParagraph>
+        }
+      />
+      <ul
+        style={{
+          display: "grid",
+          gap: 4,
+          listStyle: "none",
+          padding: "16px 24px 0",
+          margin: 0,
+        }}
+      >
         {cards.map((card) => {
           const seen = met.has(card.slug);
           return (
@@ -24,9 +37,11 @@ export default function Collection({ store, onHome }: Props) {
           );
         })}
       </ul>
-      <button onClick={onHome} style={{ marginTop: 24, padding: 12 }}>
-        처음으로
-      </button>
+      <div style={{ padding: "24px 24px 0" }}>
+        <Button display="block" variant="weak" onClick={onHome}>
+          처음으로
+        </Button>
+      </div>
     </main>
   );
 }
