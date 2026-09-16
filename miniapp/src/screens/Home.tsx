@@ -1,123 +1,32 @@
-import { decks } from "@data/decks";
-import { FOCUS_OPTIONS } from "@data/focus";
-import type { FocusId } from "@data/focus";
-import { canDraw, remainingDraws, usedFocusesOn } from "../store/policy";
-import type { MiniStore } from "../store/types";
-import Screen, { QuietButton } from "../ui/Screen";
+import { Link } from "../Router";
+import { HomeHero } from "../components/HomeHero";
+import { MobileTopBar } from "../components/SiteNav";
+import { TabBar } from "../components/TabBar";
 
-type Props = {
-  store: MiniStore;
-  ready: boolean;
-  onPickDeck: (deckId: string) => void;
-  onStart: (focus: FocusId) => void;
-  onCollection: () => void;
-};
-
-/** 웹의 주제 목록 행. 여백 22/4, 아래쪽 선 한 줄. */
-const rowStyle = {
-  display: "block",
-  padding: "22px 4px",
-  border: "none",
-  borderBottom: "1px solid var(--line)",
-  color: "var(--cream)",
-  fontFamily: "var(--font-ui)",
-} as const;
-
-export default function Home({ store, ready, onPickDeck, onStart, onCollection }: Props) {
-  const now = new Date();
-  const remaining = remainingDraws(store, now);
-  const used = usedFocusesOn(store, now);
-
+/** 웹 `src/app/page.tsx` 원문(한국어 분기). 공지 팝업은 웹 운영용이라 옮기지 않는다. */
+export default function Home() {
   return (
-    <Screen title="아르카 타로" titleSize={34}>
-      <p style={{ margin: "8px 0 0", fontSize: 13, color: "var(--muted)" }}>
-        {ready ? `오늘 ${remaining}번 더 받을 수 있습니다` : " "}
-      </p>
-
-      <h2 style={{ fontSize: 15, marginTop: 28 }}>덱</h2>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
-        {decks
-          .filter((deck) => deck.active)
-          .map((deck) => {
-            const picked = store.deckId === deck.id;
-            return (
-              <button
-                key={deck.id}
-                type="button"
-                disabled={!ready}
-                onClick={() => onPickDeck(deck.id)}
-                aria-pressed={picked}
-                style={{
-                  padding: "8px 14px",
-                  borderRadius: 999,
-                  fontFamily: "var(--font-ui)",
-                  fontSize: 14,
-                  cursor: ready ? "pointer" : "default",
-                  border: `1px solid ${picked ? "var(--gold)" : "var(--line)"}`,
-                  background: picked ? "rgba(201, 162, 75, 0.12)" : "transparent",
-                  color: picked ? "var(--gold-soft)" : "var(--cream)",
-                }}
-              >
-                {deck.nameKo}
-              </button>
-            );
-          })}
-      </div>
-
-      <h2 style={{ fontSize: 15, marginTop: 32 }}>무엇을 볼까요</h2>
-      <div style={{ marginTop: 4 }}>
-        {FOCUS_OPTIONS.map((focus) => {
-          const blocked = !ready || !canDraw(store, now, focus.id);
-          const seen = used.has(focus.id);
-          const row = (
-            <>
-              <span
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 600,
-                  fontSize: 21,
-                  color: blocked ? "var(--muted)" : "var(--cream)",
-                }}
-              >
-                {focus.label}
-              </span>
-              <span style={{ display: "block", marginTop: 2, fontSize: 15, color: "var(--muted)" }}>
-                {seen ? "오늘 이미 보셨습니다 · 다시 보기" : focus.desc}
-              </span>
-            </>
-          );
-
-          // 막힌 주제는 버튼으로 만들지 않는다. 누를 수 없는 것을 누를 수 있게
-          // 두면 하루 3회 규칙이 화면에서만 지켜진다.
-          return blocked ? (
-            <div key={focus.id} aria-disabled style={rowStyle}>
-              {row}
-            </div>
-          ) : (
-            <button
-              key={focus.id}
-              type="button"
-              onClick={() => onStart(focus.id)}
-              style={{
-                ...rowStyle,
-                width: "100%",
-                textAlign: "left",
-                background: "transparent",
-                cursor: "pointer",
-              }}
-            >
-              {row}
-            </button>
-          );
-        })}
-      </div>
-
-      {ready && remaining === 0 ? (
-        <p style={{ fontSize: 13, color: "var(--muted)" }}>자정이 지나면 다시 열립니다</p>
-      ) : null}
-      <QuietButton onClick={onCollection} style={{ marginTop: 24 }}>
-        도감 보기
-      </QuietButton>
-    </Screen>
+    <div className="flex h-[100dvh] flex-col overflow-hidden lg:h-auto lg:min-h-[100dvh] lg:overflow-visible">
+      <MobileTopBar />
+      <main className="mx-auto flex w-full min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-8 pt-5 lg:grid lg:max-w-[1280px] lg:min-h-[620px] lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10 lg:overflow-visible lg:px-12 lg:py-[72px]">
+        <div>
+          <h1 className="mt-3 font-display text-[34px] font-semibold leading-[1.3] lg:mt-0 lg:text-[58px] lg:leading-[1.22] lg:tracking-[-0.01em]">
+            하루 한 장,
+            <br />
+            나를 비추는 <em className="not-italic text-gold-soft">카드</em>
+          </h1>
+          <p className="mt-3.5 max-w-[300px] text-[15px] text-muted lg:max-w-[560px] lg:text-[17px]">
+            카드를 뽑아 해석을 읽고, 만난 카드를 78장 컬렉션에 모아 보세요.
+          </p>
+          <div className="mt-6 lg:mt-9 lg:flex lg:gap-3.5">
+            <Link to={{ name: "reading" }} className="btn btn-gold w-full lg:w-auto">
+              리딩 시작하기
+            </Link>
+          </div>
+        </div>
+        <HomeHero />
+      </main>
+      <TabBar />
+    </div>
   );
 }

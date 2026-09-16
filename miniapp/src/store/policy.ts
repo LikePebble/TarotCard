@@ -47,3 +47,18 @@ export function canDraw(store: MiniStore, date: Date, focus: FocusId): boolean {
   const used = usedFocusesOn(store, date);
   return used.has(focus) || used.size < DAILY_LIMIT;
 }
+
+/** 웹 `lib/tickets.ts`의 안내 문구 원문. 그 모듈은 React 스토어에 묶여 있어 복사한다. */
+export const TICKET_RESET_NOTE = "자정이 지나면 다시 열립니다";
+
+export function ticketNoticeOf(remaining: number): string {
+  return remaining > 0
+    ? `오늘 ${remaining}번 더 받을 수 있습니다`
+    : "오늘 받을 수 있는 타로는 모두 받았습니다";
+}
+
+/** 소진일 때만 회복 시점을 덧붙이고 줄을 나눈다. 보여 주는 쪽에 whitespace-pre-line. */
+export function ticketNoticeLinesOf(remaining: number): string {
+  const notice = ticketNoticeOf(remaining);
+  return remaining > 0 ? notice : `${notice}.\n${TICKET_RESET_NOTE}`;
+}

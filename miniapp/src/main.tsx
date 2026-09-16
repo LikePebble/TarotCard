@@ -1,19 +1,19 @@
-import { ColorSchemeArea } from "@toss/tds-mobile";
-import { TDSMobileAITProvider } from "@toss/tds-mobile-ait";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import config from "../apps-in-toss.config";
-import "./theme.css";
+import { RouterProvider } from "./Router";
+import { ThemeProvider } from "./theme/ThemeProvider";
+import "./styles.css";
 
+// TDS 프로바이더를 두지 않는다. 화면은 웹 globals.css로 그리고 TDS 컴포넌트는
+// 하나도 쓰지 않는데, 프로바이더가 주입하는 전역 스타일이 웹 클래스를 덮었다
+// (예: `a`의 색이 .btn-gold보다 이겼다). 안전 영역은 웹과 같이 env()로 받는다.
 const container = document.getElementById("root");
 if (container) {
   createRoot(container).render(
-    <TDSMobileAITProvider brandPrimaryColor={config.brand?.primaryColor}>
-      {/* TDS 기본 스킨은 흰 바탕을 전제한다. 어두운 스킴으로 돌려야
-          그 위에 올린 브랜드 색과 대비가 어긋나지 않는다. */}
-      <ColorSchemeArea theme="dark">
+    <ThemeProvider>
+      <RouterProvider>
         <App />
-      </ColorSchemeArea>
-    </TDSMobileAITProvider>,
+      </RouterProvider>
+    </ThemeProvider>,
   );
 }

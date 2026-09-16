@@ -34,6 +34,20 @@
         "arcana-miniapp"
       ],
       "port": 4180
+    },
+    {
+      "name": "miniapp-3300",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "arcana-miniapp",
+        "--",
+        "--port",
+        "3300"
+      ],
+      "port": 3300
     }
   ]
 }

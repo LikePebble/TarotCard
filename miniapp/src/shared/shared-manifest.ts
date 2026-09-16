@@ -19,6 +19,7 @@ export const SHARED_LIB_MODULES = [
   "card-index",
   "orientation",
   "tickets-policy",
+  "draw-fan",
 ] as const;
 
 export const SHARED_DATA_MODULES = [

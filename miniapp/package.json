@@ -12,17 +12,18 @@
   },
   "dependencies": {
     "@apps-in-toss/web-framework": "3.1.1",
-    "@toss/tds-mobile": "^2.5.1",
-    "@toss/tds-mobile-ait": "^2.5.1",
-    "@emotion/react": "^11",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.3",
+    "motion": "^12.43.0",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@apps-in-toss/devtools": "latest",
-    "@vitejs/plugin-react": "^4",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^4",
     "typescript": "^5.8.3",
     "vite": "^6",
     "vitest": "^2.1.9"
