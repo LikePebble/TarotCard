@@ -20,7 +20,7 @@ export const REMOTE_ART_BASE = "https://arca.realm.ai.kr";
  * 미니앱 안에도 같은 경로가 있으므로 그대로 두고, 아니면 앞에 베이스만 붙인다.
  * **경로 규칙 자체는 여기서 만들지 않는다** — 덱이 늘 때 두 곳이 어긋난다.
  */
-function withBase(deckId: string, path: string): string {
+export function withBase(deckId: string, path: string): string {
   return isBundled(deckId) ? path : `${REMOTE_ART_BASE}${path}`;
 }
 

@@ -12,7 +12,7 @@ const FORBIDDEN = /^\s*(?:import(?!\s+type\b)(?:\s+[\s\S]*?\s+from)?\s*|export\s
 /** `import type`은 컴파일에서 지워지므로 런타임 그래프에 없다. 값 import만 따라간다. */
 const VALUE_IMPORT = /^\s*(?:import(?!\s+type\b)(?:\s+(?:(?!;)[\s\S])*?\s+from)?\s*|export(?!\s+type\b)\s+(?:(?!;)[\s\S])*?\s+from\s+)["'](@\/(?:lib|data)\/[\w./-]+|\.{1,2}\/[\w./-]+)["']/gm;
 
-function readModule(rel: string): string {
+function locateModule(rel: string): string {
   const candidates = [
     `${rel}.ts`,
     `${rel}.tsx`,
@@ -25,12 +25,18 @@ function readModule(rel: string): string {
     throw new Error(`Module ${rel} was not found. Tried: ${candidates.join(", ")}`);
   }
 
-  return readFileSync(path, "utf8");
+  return path;
 }
 
+function readModule(rel: string): string {
+  return readFileSync(locateModule(rel), "utf8");
+}
+
+/** 상대 경로는 실제 파일 위치 기준이다 — `data/lore`처럼 index.ts인 모듈은 자기 디렉터리가 기준. */
 function resolveImport(from: string, specifier: string): string {
   if (specifier.startsWith("@/")) return specifier.slice(2);
-  return normalize(join(dirname(from), specifier));
+  const fromFile = locateModule(from).slice(srcDir.length);
+  return normalize(join(dirname(fromFile), specifier));
 }
 
 /** 값 import를 따라가며 모듈 그래프를 넓힌다. 전이적 오염이 이 계획이 막으려는 것이다. */

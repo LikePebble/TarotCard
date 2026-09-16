@@ -20,16 +20,20 @@ export function useTheme() {
   useEffect(() => {
     apply(DEFAULT_THEME);
     let alive = true;
-    Storage.getItem(THEME_KEY)
-      .then((raw) => {
-        if (!alive) return;
-        const t = parseTheme(raw);
-        setThemeState(t);
-        apply(t);
-      })
-      .catch(() => {
-        // 브리지가 없는 로컬 브라우저. 기본 테마로 둔다.
-      });
+    // 브리지가 없는 환경(로컬 브라우저·vite preview)에서는 Storage가 **동기적으로**
+    // 던진다. promise catch만으로는 못 잡고 effect 예외가 트리 전체를 비운다.
+    try {
+      Storage.getItem(THEME_KEY)
+        .then((raw) => {
+          if (!alive) return;
+          const t = parseTheme(raw);
+          setThemeState(t);
+          apply(t);
+        })
+        .catch(() => {});
+    } catch {
+      // 기본 테마로 둔다.
+    }
     return () => {
       alive = false;
     };
@@ -38,7 +42,11 @@ export function useTheme() {
   const setTheme = useCallback((t: Theme) => {
     setThemeState(t);
     apply(t);
-    Storage.setItem(THEME_KEY, t).catch(() => {});
+    try {
+      Storage.setItem(THEME_KEY, t).catch(() => {});
+    } catch {
+      // 브리지 없음. 이번 세션에서만 유지된다.
+    }
   }, []);
 
   return { theme, setTheme };

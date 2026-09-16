@@ -20,6 +20,7 @@ export const SHARED_LIB_MODULES = [
   "orientation",
   "tickets-policy",
   "draw-fan",
+  "day-readings",
 ] as const;
 
 export const SHARED_DATA_MODULES = [
@@ -29,4 +30,6 @@ export const SHARED_DATA_MODULES = [
   "focus",
   "reversed",
   "reversed-focus",
+  "lore",
+  "legal",
 ] as const;
