@@ -708,6 +708,53 @@ html body {
   }
 }
 
+/* 라이트에서는 틀이 보이면 안 된다. 다크는 사진 가장자리가 어두워 페더가 바탕에
+   녹지만, 밝은 사진에 어두운 드롭섀도가 그대로면 둥근 사각 틀이 도드라진다.
+   그림자를 걷고 마스크·페더를 안쪽까지 넓혀 사진이 크림 바탕으로 흩어지게 한다. */
+html[data-theme="light"] .home-hero-frame {
+  filter: none;
+}
+html[data-theme="light"] .home-hero-media {
+  border-radius: 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 82% at center,
+    #000 30%,
+    rgba(0, 0, 0, 0.85) 48%,
+    rgba(0, 0, 0, 0.45) 66%,
+    rgba(0, 0, 0, 0.12) 84%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 82% at center,
+    #000 30%,
+    rgba(0, 0, 0, 0.85) 48%,
+    rgba(0, 0, 0, 0.45) 66%,
+    rgba(0, 0, 0, 0.12) 84%,
+    transparent 100%
+  );
+}
+html[data-theme="light"] .home-hero-edge-feather {
+  background:
+    linear-gradient(
+      to right,
+      rgb(var(--ink-0-rgb) / 0.95) 0%,
+      rgb(var(--ink-0-rgb) / 0.4) 14%,
+      transparent 30%,
+      transparent 70%,
+      rgb(var(--ink-0-rgb) / 0.4) 86%,
+      rgb(var(--ink-0-rgb) / 0.95) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(var(--ink-0-rgb) / 0.9) 0%,
+      rgb(var(--ink-0-rgb) / 0.3) 14%,
+      transparent 28%,
+      transparent 72%,
+      rgb(var(--ink-0-rgb) / 0.5) 88%,
+      rgb(var(--ink-0-rgb) / 0.97) 100%
+    );
+}
+
 /* === 라이트 팔레트 (계획 2026-09-16-miniapp-web-parity) === */
 html[data-theme="light"] {
   --color-ink-0: #f7f2e8;
