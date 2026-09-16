@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { graniteEvent } from "@apps-in-toss/web-framework";
 import type { FocusId } from "@data/focus";
 import { localDateOf } from "@lib/period";
 import Collection from "./screens/Collection";
@@ -18,6 +19,21 @@ type View =
 export default function App() {
   const { store, ready, update } = useStore();
   const [view, setView] = useState<View>({ name: "home" });
+
+  // 토스 내비바 뒤로가기와 안드로이드 백버튼. 리스너를 등록하면 기본 동작(종료)이
+  // 막히므로 내부 화면에서만 등록해 홈으로 보내고, 홈에서는 등록하지 않아 종료되게 둔다.
+  useEffect(() => {
+    if (view.name === "home") return;
+    try {
+      return graniteEvent.addEventListener("backEvent", {
+        onEvent: () => setView({ name: "home" }),
+        onError: (error) => console.warn("backEvent 처리 실패", error),
+      });
+    } catch {
+      // 브리지가 없는 로컬 브라우저. 뒤로가기는 실기기에서만 확인한다.
+      return;
+    }
+  }, [view.name]);
 
   function record(focus: FocusId, slug: string, orientation: Orientation) {
     const now = new Date();
