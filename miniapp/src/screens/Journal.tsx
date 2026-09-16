@@ -34,7 +34,8 @@ export default function Journal({ initial, onSave }: Props) {
           background: "var(--ink-1)",
           color: "var(--cream)",
           fontFamily: "var(--font-reading)",
-          fontSize: 15,
+          // 16 미만이면 iOS WebKit이 포커스 시 화면을 확대한다. 웹도 16이다.
+          fontSize: 16,
           lineHeight: "24px",
           resize: "vertical",
         }}
