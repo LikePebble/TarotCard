@@ -1,3 +1,4 @@
+import { standalone } from "@platform";
 import { deckArtSrc, deckById } from "@data/decks";
 import type { Card } from "@data/cards";
 
@@ -21,7 +22,7 @@ export const REMOTE_ART_BASE = "https://arca.realm.ai.kr";
  * **경로 규칙 자체는 여기서 만들지 않는다** — 덱이 늘 때 두 곳이 어긋난다.
  */
 export function withBase(deckId: string, path: string): string {
-  return isBundled(deckId) ? path : `${REMOTE_ART_BASE}${path}`;
+  return standalone || isBundled(deckId) ? path : `${REMOTE_ART_BASE}${path}`;
 }
 
 function isBundled(deckId: string): boolean {

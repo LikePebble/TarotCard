@@ -1,4 +1,4 @@
-import { graniteEvent } from "@apps-in-toss/web-framework";
+import { listenBack } from "@platform";
 import { useEffect } from "react";
 import type { FocusId } from "@data/focus";
 import { useNav } from "./Router";
@@ -17,25 +17,16 @@ import ResultScreen from "./screens/Result";
 import { useStore } from "./store/useStore";
 
 export default function App() {
-  const { store, ready, loaded, update } = useStore();
+  const { store, ready, update } = useStore();
   const { route, depth, goBack } = useNav();
 
   // 토스 내비바 뒤로가기와 안드로이드 백버튼. 리스너를 등록하면 기본 동작(종료)이
   // 막히므로 스택이 쌓였을 때만 등록해 하나 걷고, 루트에서는 등록하지 않아 종료되게 둔다.
   useEffect(() => {
     if (depth <= 1) return;
-    try {
-      return graniteEvent.addEventListener("backEvent", {
-        onEvent: goBack,
-        onError: (error) => console.warn("backEvent 처리 실패", error),
-      });
-    } catch {
-      // 브리지가 없는 로컬 브라우저. 뒤로가기는 실기기에서만 확인한다.
-      return;
-    }
+    return listenBack(goBack);
   }, [depth, goBack]);
 
-  void loaded;
   const onPickDeck = (deckId: string) => {
     void update((prev) => ({ ...prev, deckId }));
   };

@@ -1,3 +1,5 @@
+import { standalone } from "@platform";
+import { Support } from "../components/Support";
 import { CaretRight, Moon, Notebook, Sparkle, Sun } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "../Router";
@@ -69,15 +71,17 @@ export default function My({ store }: { store: MiniStore }) {
             <CaretRight size={18} className="text-muted" aria-hidden />
           </Link>
 
-          <div className="rounded-2xl border border-line bg-ink-1 p-5 opacity-60 lg:rounded-[14px] lg:p-6">
-            <span className="flex items-center gap-3.5">
-              <Sparkle size={22} className="text-muted" aria-hidden />
-              <span>
-                <span className="block font-display text-[17px] font-semibold lg:text-[19px]">사주 프로필</span>
-                <span className="text-[13px] text-muted lg:text-[14px]">생년월일시를 반영한 개인화 · 준비 중</span>
+          {standalone ? <Support /> : (
+            <div className="rounded-2xl border border-line bg-ink-1 p-5 opacity-60 lg:rounded-[14px] lg:p-6">
+              <span className="flex items-center gap-3.5">
+                <Sparkle size={22} className="text-muted" aria-hidden />
+                <span>
+                  <span className="block font-display text-[17px] font-semibold lg:text-[19px]">사주 프로필</span>
+                  <span className="text-[13px] text-muted lg:text-[14px]">생년월일시를 반영한 개인화 · 준비 중</span>
+                </span>
               </span>
-            </span>
-          </div>
+            </div>
+          )}
 
           <button
             type="button"

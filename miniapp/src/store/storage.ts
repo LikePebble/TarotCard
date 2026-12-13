@@ -1,4 +1,4 @@
-import { Storage } from "@apps-in-toss/web-framework";
+import { Storage } from "@platform";
 import { FOCUS_IDS, emptyStore, type MiniReading, type MiniStore } from "./types";
 
 /** 저장 키. 버전을 붙여 두면 나중에 모양이 바뀔 때 이관 자리가 생긴다. */

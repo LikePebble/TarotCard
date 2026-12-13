@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 3000",
+    "build:mobile": "vite build --config vite.mobile.ts",
     "build": "vite build && ait build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

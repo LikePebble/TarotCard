@@ -56,7 +56,9 @@ cd miniapp && rm -rf node_modules/.vite && npm run build
 **`getAnonymousKey` 미사용** — 설계 §3.2는 식별키를 말하지만 1차 기록은 `Storage`만으로
 닫힌다. 계정 이전은 2차(계획 6)의 일이다.
 
-## 4. 콘솔 (2026-09-16 조회)
+## 4. 콘솔 (2026-09-16 조회, 출시 전 기록)
+
+2026-12-13 갱신. 인앱 광고 화면에서 첫 출시일을 2026-09-27로 확인했다. 아래는 첫 출시 전 상태다. 새 배너를 포함한 번들의 검토 기록은 §7에 있다.
 
 - 워크스페이스 `LikePebble`(65521), 미니앱 `아르카 타로`(61348), 생활>콘텐츠>운세, `PREPARE`
 - 번들 등록 0건, 검수 중 0건
@@ -74,4 +76,28 @@ cd miniapp && rm -rf node_modules/.vite && npm run build
 4. 릴리즈 노트 등록 → `bundle_submit_review`
 5. 검수 통과 후 콘솔 웹 "출시하기". **SDK 3.x 번들은 2.x로 되돌릴 수 없다**
 
-광고(계획 4)는 이 체크리스트 밖이다. 붙이면 가이드의 "인앱 광고" 절을 여기에 더한다.
+~~광고(계획 4)는 이 체크리스트 밖이다.~~ → 2026-12-13 배너 연동으로 아래 검증을 추가한다.
+
+## 6. 인앱 광고
+
+- [x] [배치 지침](https://developers-apps-in-toss.toss.im/guide/monetization/in-app-ad)에 따라 스크롤하는 한 장 결과에서 카드명과 해석 사이에 리스트형 배너 하나를 둔다. 새 리딩과 다시 보기 모두 적용한다. 독립 앱 전용 후원, Google 광고 ID, 전면형과 보상형은 포함하지 않는다.
+- [x] [WebView 배너 SDK](https://developers-apps-in-toss.toss.im/documentation/common/monetization/iaa/web-banner)와 설치된 web-framework 3.1.1의 타입을 대조했다. 모의 호스트를 사용한 [390px 화면](mobile-qa/toss-inline-preview.png)에서 전체 폭, 카드 확대와 일기 입력 중 숨김, 광고 없음과 운영 ID 누락 시 공간 회수를 확인했다. 미지원, 실패, 8초 무응답 시 광고 없이 계속한다.
+- [x] 2026-12-13 00:20 KST LikePebble의 [아르카 타로 인앱 광고](https://apps-in-toss.toss.im/workspace/65521/mini-app/arcatarot/placement-group/list?tab=adUnitGroup&groupId=ait.v2.live.fdb78de5645f4112)에 ‘아르카 타로 리딩 결과 본문 배너’를 등록했다. 광고 종류는 문구 강조, 콘솔 상세 주소의 그룹 값은 `ait.v2.live.fdb78de5645f4112`다. 최초 확인 시 구글 반영 중이며 콘솔 안내상 최대 2시간이 걸릴 수 있다.
+- [ ] 구글 반영 후 상세 정보의 광고 그룹 ID와 빌드 설정을 대조하고 활성 상태를 확인한다. 2026-12-26부터 자연 유입 방문자 500명이 필요하다. 2026-12-13 콘솔 집계는 누적 4명이었다.
+- [x] QR 검증용으로 `cd miniapp && ./node_modules/.bin/vite build --mode ad-test && ../node_modules/.bin/ait build`를 실행한다. 이 번들은 `ait-ad-test-banner-id`를 사용한다. QA용 파일은 출시용과 구분한다. 테스트 번들을 업로드하고 콘솔에서 받은 QR이 해당 배포 ID로 연결되는지 판독했다.
+- [ ] 토스 실기기에서 테스트 광고 렌더링, 노출, 스크롤, 닫기와 재진입을 확인한다.
+- [x] 콘솔 상세 주소의 그룹 값을 `miniapp/.env.production.local`의 `VITE_TOSS_BANNER_GROUP_ID`로 지정하고 `npm --workspace miniapp run build`를 실행했다. 다른 빌드 환경에서는 같은 값을 설정한다. 운영용 `arcatarot.ait`와 테스트용 `arcatarot-ad-test.ait`의 내부 JavaScript에서 각 ID가 분리됐음을 확인했다. 운영 빌드는 ID가 없거나 테스트·AdMob ID면 광고 자리를 만들지 않는다. 실제 광고로 테스트하지 않는다.
+
+## 7. 토스 버전 등록 및 검토 현황
+
+2026-12-13 KST 사용자가 토스판 테스트·운영 번들 등록과 검수 요청, ~~승인 후 자동 출시~~를 허용했다. → 이후 사용자가 직접 출시하기로 변경해 승인 확인과 출시 예약을 껐다. [LikePebble의 아르카 타로 앱 출시 화면](https://apps-in-toss.toss.im/workspace/65521/mini-app/arcatarot/app-build)에서 확인한 기록이다.
+
+| 버전 | 용도 | 배포 ID | 상태 |
+|---|---|---|---|
+| `20260917-2` | 이전 버전 | — | 2026-09-27부터 공개 중 |
+| `20261213-3` | 테스트 광고 QR 전용 | `01a26ac4-b4b4-7b2a-b65f-cb0a5370541d` | 등록 완료. 검토·출시 대상에서 제외 |
+| `20261213-4` | 결과 본문 배너 운영용 | `01a26ad7-9cd7-71e6-a906-37b95a90c6f2` | 00:34 검토 요청 접수. 콘솔에 검토 중 표시 |
+
+- 두 버전 모두 SDK 3.1.1이다. 두 파일의 배포 ID를 콘솔 QR 링크와 대조했다. 운영용 검토 요청 시 기존 스크린샷을 유지했다. 토스의 결과 안내 예상 기간은 영업일 기준 3~7일이다.
+- 타입 검사와 45개 테스트를 통과했다. 두 번들의 JavaScript를 각각 로컬 WKWebView에서 모의 광고 호스트와 함께 실행했다. 홈에서 카드 뽑기까지 요청 0회, 결과에서 1회, 확대·입력 중 숨김, 컬렉션 이동 시 해제를 확인했다. 로컬에서는 토스 Storage 브리지가 없어 저장 실패 안내가 나왔다. 토스 실기기 및 실광고 노출 결과는 미확인이다.
+- [ ] 토스 승인 및 §6의 광고 그룹 ID 일치 확인 후 사용자가 직접 운영용 `20261213-4`만 출시한다. 현재 공개 버전이 달라졌거나 광고 제한·반려·사용자 중단 요청이 있으면 다시 확인한다. 출시 후 콘솔에서 공개 버전과 출시 시각을 확인한다.

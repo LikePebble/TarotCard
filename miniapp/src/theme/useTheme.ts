@@ -1,4 +1,5 @@
-import { Storage } from "@apps-in-toss/web-framework";
+import { send } from "../platform/native";
+import { standalone, Storage } from "@platform";
 import { useCallback, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
@@ -12,6 +13,7 @@ export function parseTheme(raw: string | null): Theme {
 
 function apply(theme: Theme) {
   document.documentElement.dataset.theme = theme;
+  if (standalone) send(`theme:${theme}`);
 }
 
 export function useTheme() {

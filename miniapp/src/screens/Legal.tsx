@@ -1,3 +1,5 @@
+import { standalone } from "@platform";
+import { mobileLegal } from "../platform/mobileLegal";
 import { CaretLeft } from "@phosphor-icons/react";
 import { getLegalDocument } from "@data/legal";
 import { useNav } from "../Router";
@@ -25,7 +27,7 @@ export default function Legal({ doc }: { doc: "terms" | "privacy" }) {
         </a>
       </nav>
       <main className="mx-auto w-full min-h-0 flex-1 overflow-y-auto px-5 pb-10 pt-1 lg:max-w-[760px] lg:overflow-visible lg:px-12 lg:pb-[88px] lg:pt-8">
-        <LegalDocumentView doc={getLegalDocument(doc, "ko")} />
+        <LegalDocumentView doc={standalone ? mobileLegal(doc) : getLegalDocument(doc, "ko")} />
         <p className="mt-8 text-[13px] text-muted lg:text-[14px]">
           <a
             href="#"

@@ -1,6 +1,8 @@
+import { InlineBanner, standalone } from "@platform";
+import { ResultBanner } from "../components/Support";
 import { CaretDown, CaretLeft } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { cardBySlug, type Card } from "@data/cards";
 import { focusLabelOf, focusParagraphOf } from "@data/focus";
 import { koCards } from "@data/ko";
@@ -102,6 +104,7 @@ export function OneCardResult({
   store: MiniStore;
   onJournal: (localDate: string, text: string) => Promise<boolean>;
 }) {
+  const [viewingArt, setViewingArt] = useState(false);
   const paragraphs = descriptionOf(card);
   const themeParagraph = focusParagraphOf(focus, card.slug);
   const reversed = orientation === "reversed";
@@ -131,10 +134,12 @@ export function OneCardResult({
       transition={{ duration: 0.4 }}
       className="mx-auto w-full max-w-[1280px] flex-1 px-6 pb-8 pt-1 lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-[72px] lg:px-[72px] lg:py-20"
     >
+      {standalone && <ResultBanner viewingArt={viewingArt} />}
       <div className="flex justify-center lg:justify-end">
         <CardArtViewer
           card={card}
           deckOverride={deckId}
+          onOpenChange={setViewingArt}
           orientation={orientation}
           triggerClassName="relative block aspect-[2/3.4] w-[248px] cursor-zoom-in overflow-hidden rounded-xl bg-ink-2 shadow-[0_24px_60px_rgba(8,5,0,0.65)] lg:w-full lg:max-w-[400px] lg:rounded-[14px]"
         />
@@ -149,6 +154,7 @@ export function OneCardResult({
           <span className="ml-1 text-base font-normal text-muted lg:text-[22px]">{card.nameEn}</span>
           {reversed ? <ReversedBadge /> : null}
         </h1>
+        {!standalone && <InlineBanner viewingArt={viewingArt} />}
         <div className="mt-4 lg:mt-6">
           {reversed ? (
             <>

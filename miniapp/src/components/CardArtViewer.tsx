@@ -35,13 +35,19 @@ export function CardArtViewer({
   deckOverride,
   triggerClassName = DEFAULT_TRIGGER_CLASSNAME,
   orientation,
+  onOpenChange,
 }: {
   card: Card;
   deckOverride: string;
   triggerClassName?: string;
   orientation?: Orientation;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const changeOpen = (value: boolean) => {
+    setOpen(value);
+    onOpenChange?.(value);
+  };
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -62,7 +68,7 @@ export function CardArtViewer({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => changeOpen(true)}
         aria-label="카드 크게 보기"
         className={triggerClassName}
       >
@@ -74,7 +80,7 @@ export function CardArtViewer({
               card={card}
               deckOverride={deckOverride}
               orientation={orientation}
-              onClose={() => setOpen(false)}
+              onClose={() => changeOpen(false)}
             />,
             document.body,
           )

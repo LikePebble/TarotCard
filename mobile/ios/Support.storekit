@@ -1,0 +1,19 @@
+{
+  "identifier": "5497F298-689F-43DA-A23D-668AA3126883",
+  "products": [{
+    "displayPrice": "0.99",
+    "familyShareable": false,
+    "internalID": "10001",
+    "localizations": [
+      {"locale":"ko","displayName":"후원하고 광고 제거","description":"한 번 후원하고 아르카의 광고를 영구 제거합니다."},
+      {"locale":"en_US","displayName":"Support Arca","description":"Remove ads permanently."}
+    ],
+    "productID": "arca_support_ad_free",
+    "referenceName": "Arca Support",
+    "type": "NonConsumable"
+  }],
+  "settings": {"_locale": "ko", "_storefront": "USA"},
+  "subscriptionGroups": [],
+  "nonRenewingSubscriptions": [],
+  "version": {"major": 3, "minor": 0}
+}

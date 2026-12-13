@@ -9,12 +9,13 @@
     "noEmit": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["vitest/globals"],
+    "types": ["vitest/globals", "vite/client"],
     "paths": {
+      "@platform": ["./src/platform/toss.ts"],
       "@data/*": ["../src/data/*"],
       "@lib/*": ["../src/lib/*"],
       "@/*": ["../src/*"]
     }
   },
-  "include": ["src", "vite.config.ts", "apps-in-toss.config.ts"]
+  "include": ["src", "vite.config.ts", "vite.mobile.ts", "apps-in-toss.config.ts"]
 }
