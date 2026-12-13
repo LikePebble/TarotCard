@@ -13,3 +13,17 @@ next-env.d.ts
 supabase/.temp/
 
 .scratch/
+
+# 미니앱 빌드 산출물 (vite build && ait build)
+miniapp/dist/
+miniapp/*.ait
+
+# 로컬 네이티브 빌드 및 서명 설정
+/mobile/web/
+/mobile/ios/*.xcodeproj/
+/mobile/ios/Local.xcconfig
+/mobile/android/.gradle/
+/mobile/android/**/build/
+/mobile/android/local.properties
+
+/mobile/ios/build/

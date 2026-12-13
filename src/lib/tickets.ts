@@ -1,5 +1,6 @@
 import { dailySlotsUsed, type ArcanaStore } from "@/lib/store";
 import type { Locale } from "@/lib/locale";
+import { DAILY_TICKETS_BASE, SIGNED_IN_BONUS } from "@/lib/tickets-policy";
 
 /**
  * 티켓 — "오늘의 카드"(spread="one")를 뽑을 수 있는 하루치 횟수.
@@ -13,11 +14,7 @@ import type { Locale } from "@/lib/locale";
  * 이 모듈은 "one"만 다룬다.
  */
 
-/** 비로그인 사용자의 하루 티켓. */
-export const DAILY_TICKETS_BASE = 2;
-
-/** 로그인하면 하루에 이만큼 더 받는다. */
-export const SIGNED_IN_BONUS = 1;
+export { DAILY_TICKETS_BASE, SIGNED_IN_BONUS } from "@/lib/tickets-policy";
 
 /**
  * 소진 상태에서 회복 시점을 알리는 문구. 두 화면이 같은 말을 쓰도록 여기 둔다.

@@ -585,9 +585,11 @@ export default function DrawPage() {
                           "--deal-delay": `${Math.abs(offset) * 55}ms`,
                           "--shuf-stack-y": `${i * -2.5}px`,
                           "--shuf-delay": `${i * 85}ms`,
-                          "--shuf-out-x": `${i % 2 === 0 ? 96 : -96}px`,
+                          // 카드 폭 비율. 고정 px면 lg(170px)에서 스택을 반만 벗어나
+                          // 셔플이 흔들림으로 읽힌다. 모바일(112px) 실측 96/70px과 같은 비율.
+                          "--shuf-out-x": `${i % 2 === 0 ? 86 : -86}%`,
                           "--shuf-out-rotate": `${i % 2 === 0 ? 13 : -13}deg`,
-                          "--shuf-return-x": `${i % 2 === 0 ? -70 : 70}px`,
+                          "--shuf-return-x": `${i % 2 === 0 ? -62 : 62}%`,
                           "--shuf-return-rotate": `${i % 2 === 0 ? -9 : 9}deg`,
                           "--fan-z": fanStackOrder(i, FAN_SIZE),
                         } as React.CSSProperties

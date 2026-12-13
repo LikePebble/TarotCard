@@ -1,0 +1,57 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+def appId = providers.gradleProperty("ADMOB_APP_ID").getOrElse("ca-app-pub-4183473560804162~5260568409")
+def bannerId = providers.gradleProperty("ADMOB_BANNER_ID").getOrElse("ca-app-pub-4183473560804162/7597802187")
+def playKey = providers.gradleProperty("PLAY_PUBLIC_KEY").getOrElse("")
+android {
+    namespace 'kr.ai.realm.arca'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'kr.ai.realm.arca'
+        buildConfigField 'String', 'PLAY_PUBLIC_KEY', '"' + playKey + '"'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    sourceSets.main.assets.srcDirs = ['../../web']
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            manifestPlaceholders = [admobAppId: 'ca-app-pub-3940256099942544~3347511713']
+            buildConfigField 'String', 'BANNER_ID', '"ca-app-pub-3940256099942544/9214589741"'
+        }
+        release {
+            manifestPlaceholders = [admobAppId: appId]
+            buildConfigField 'String', 'BANNER_ID', '"' + bannerId + '"'
+        }
+    }
+}
+
+tasks.named('preBuild') {
+    doFirst {
+        if (!file('../../web/index.html').exists()) throw new GradleException('Run npm --workspace miniapp run build:mobile first')
+    }
+}
+tasks.configureEach { task ->
+    if (task.name == 'preReleaseBuild') {
+        task.doFirst {
+            if (playKey.isEmpty()) throw new GradleException('PLAY_PUBLIC_KEY required')
+            if (!(appId ==~ /ca-app-pub-\d{16}~\d{10}/) || !(bannerId ==~ /ca-app-pub-\d{16}\/\d{10}/)
+                    || [appId, bannerId].any { it.contains('3940256099942544') }) {
+                throw new GradleException('Production ADMOB_APP_ID and ADMOB_BANNER_ID required')
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.android.billingclient:billing:8.3.0'
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}
