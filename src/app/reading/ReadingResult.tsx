@@ -26,7 +26,7 @@ const POSITION_KEYS = ["past", "present", "future"] as const;
 // 카드별 역방향 해석문이 없을 때의 최후 폴백. 78장 모두 reversed.ts에 있으므로
 // 평소에는 쓰이지 않는다 — 새 카드가 추가됐는데 해석문이 아직 없을 때를 위한 그물.
 const REVERSED_FALLBACK =
-  "역방향은 본래 의미가 약해지거나 안으로 향하고, 때로 지나치게 드러난 상태로 읽습니다. 위 해석에서 어느 흐름이 늦어지거나 눌려 있는지 살펴볼 수 있습니다.";
+  "역방향에서는 카드가 뜻하는 성향이 약해지거나 지나치게 강해질 수 있어요. 드러내지 못한 마음은 없는지 돌아보세요.";
 
 /** 역방향 해석문 문단들. 정방향 해석과 같이 빈 줄로 나뉜다. */
 function reversedParagraphs(card: Card, locale: Locale): string[] {

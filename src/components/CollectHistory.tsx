@@ -43,7 +43,7 @@ export function CollectHistory({
             {english ? "Not collected" : "미수집"}
           </span>
           <p className="mt-2.5 text-[14px] text-muted">
-            {english ? "Sign in to collect this card in your catalog." : "로그인하면 이 카드가 도감에 수집됩니다."}
+            {english ? "Sign in to collect this card in your catalog." : "로그인하면 이 카드를 컬렉션에 저장할 수 있어요."}
           </p>
           <Link
             href="/login"
@@ -75,7 +75,7 @@ export function CollectHistory({
             {english ? "Not collected" : "미수집"}
           </span>
           <p className="mt-2.5 text-[14px] text-muted">
-            {english ? "You have not met this card in this deck yet." : "아직 이 덱에서 만나지 않은 카드입니다."}
+            {english ? "You have not met this card in this deck yet." : "이 덱에서는 아직 이 카드를 뽑지 않았어요."}
           </p>
         </div>
       )}

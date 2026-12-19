@@ -1,6 +1,7 @@
 package kr.ai.realm.arca;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -8,7 +9,6 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
-import android.view.WindowInsetsController;
 import android.webkit.*;
 import android.widget.LinearLayout;
 import android.widget.FrameLayout;
@@ -29,14 +29,28 @@ public final class MainActivity extends Activity {
     private AdView banner;
     private FrameLayout bannerSlot;
     private long nextRequest;
-    private boolean canGoBack, wantsBanner, consentStarted, adsReady;
+    private boolean canGoBack, wantsBanner, consentStarted, adsStarted;
+
+    private boolean pendingToday, widgetReady;
+
+    private void openToday() {
+        if (!widgetReady) { pendingToday = true; return; }
+        pendingToday = false;
+        web.evaluateJavascript("window.dispatchEvent(new Event('arca-today'))", null);
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (TodayWidget.OPEN.equals(intent.getAction())) openToday();
+    }
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        pendingToday = state == null && TodayWidget.OPEN.equals(getIntent().getAction());
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
-        root.setBackgroundColor(Color.rgb(247, 242, 232));
+        root.setBackgroundColor(Color.rgb(20, 17, 13));
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             root.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -51,6 +65,7 @@ public final class MainActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
         }
         web = new WebView(this);
+        web.setBackgroundColor(Color.rgb(20, 17, 13));
         root.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         consent = UserMessagingPlatform.getConsentInformation(this);
@@ -104,16 +119,16 @@ public final class MainActivity extends Activity {
 
     private void handle(String command) {
         if (isDestroyed() || command == null) return;
+        if (command.equals("widget:ready")) {
+            widgetReady = true;
+            if (pendingToday) openToday();
+            return;
+        }
+        if (command.startsWith("widget:")) {
+            TodayWidget.sync(this, command.substring(7));
+            return;
+        }
         switch (command) {
-            case "theme:dark": case "theme:light":
-                boolean light = command.equals("theme:light");
-                root.setBackgroundColor(light ? Color.rgb(247, 242, 232) : Color.rgb(20, 17, 13));
-                if (Build.VERSION.SDK_INT >= 30) {
-                    int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                            | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                    getWindow().getInsetsController().setSystemBarsAppearance(light ? mask : 0, mask);
-                }
-                break;
             case "back:on": case "back:off": canGoBack = command.endsWith(":on"); break;
             case "banner:on":
                 wantsBanner = true;
@@ -191,8 +206,9 @@ public final class MainActivity extends Activity {
                 }
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(this, error -> startAds());
             }, error -> startAds());
+            return;
         }
-        if (!adsReady || !consent.canRequestAds()) return;
+        if (!adsStarted || !consent.canRequestAds()) return;
         AdView current = new AdView(this);
         banner = current;
         current.setVisibility(View.INVISIBLE);
@@ -213,15 +229,15 @@ public final class MainActivity extends Activity {
 
     private void startAds() {
         if (isDestroyed()) return;
-        if (!consent.canRequestAds()) {
+        if (!store.mayAdvertise() || bannerSlot == null || !consent.canRequestAds()) {
             consentStarted = false;
             removeBanner();
             return;
         }
-        MobileAds.initialize(this, status -> runOnUiThread(() -> {
-            adsReady = true;
-            publish();
-        }));
+        // AdMob 단독 사용. 중개 어댑터의 완료 콜백을 기다리지 않고 첫 배너를 요청한다.
+        MobileAds.initialize(this);
+        adsStarted = true;
+        publish();
     }
 
     @Override protected void onResume() {

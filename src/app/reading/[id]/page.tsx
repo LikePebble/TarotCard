@@ -73,10 +73,10 @@ export default function ReadingResultPage({
         {backNav}
         <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col items-center justify-center px-6 text-center">
           <p className="font-display text-[21px] font-semibold">
-            {english ? "Reading not found" : "리딩을 찾을 수 없습니다"}
+            {english ? "Reading not found" : "리딩을 찾을 수 없어요"}
           </p>
           <p className="mt-1.5 text-[14px] text-muted">
-            {english ? "This result is not saved on this device." : "이 결과는 이 기기에 저장되어 있지 않습니다."}
+            {english ? "This result is not saved on this device." : "카드를 뽑았던 기기에서 다시 확인해 주세요."}
           </p>
           <Link href="/reading" className="btn btn-gold mt-6">
             {english ? "Start a reading" : "리딩 시작하기"}

@@ -138,7 +138,7 @@ describe("streakNoteOf", () => {
 
   it("이틀째부터 이어 온 날수를 말한다", () => {
     expect(note({ lastVisit: "2026-08-08", streak: 2, best: 2 })?.text).toBe(
-      "2일째 이어서 오고 계십니다",
+      "2일 연속으로 찾아오셨어요",
     );
   });
 
@@ -154,13 +154,13 @@ describe("streakNoteOf", () => {
    */
   it("연속이 끊겨도 나무라지 않는다", () => {
     const n = note({ lastVisit: "2026-08-08", streak: 1, best: 6 });
-    expect(n?.text).toBe("오늘부터 다시 이어 갑니다");
+    expect(n?.text).toBe("오늘부터 다시 시작해요");
     expect(n?.text).not.toContain("끊");
   });
 
   it("어제까지만 온 상태여도 아직 살아 있다고 본다", () => {
     expect(note({ lastVisit: "2026-08-07", streak: 3, best: 3 })?.text).toBe(
-      "3일째 이어서 오고 계십니다",
+      "3일 연속으로 찾아오셨어요",
     );
   });
 

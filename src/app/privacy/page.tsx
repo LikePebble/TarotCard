@@ -8,9 +8,9 @@ import { TabBar } from "@/components/TabBar";
 import { getLegalDocument } from "@/data/legal";
 import { localeFromHeaders } from "@/lib/locale";
 
-const TITLE = "개인정보처리방침 — 아르카 타로";
+const TITLE = "개인정보처리방침 - 아르카 타로";
 const DESCRIPTION =
-  "아르카 타로가 어떤 정보를 수집해 어떤 목적으로 이용하고 얼마나 보관하는지, 쿠키와 광고에 어떤 정보가 쓰이는지, 이용자께서 어떤 권리를 행사하실 수 있는지 안내합니다.";
+  "아르카 타로가 어떤 정보를 수집해 어떤 목적으로 이용하고 얼마나 보관하는지, 쿠키와 광고에 어떤 정보가 쓰이는지, 이용자께서 어떤 권리를 행사하실 수 있는지 안내해요.";
 const EN_TITLE = "Privacy Policy — Arca Tarot";
 const EN_DESCRIPTION =
   "How Arca Tarot processes and retains information, uses cookies and advertising data, and enables users to exercise their privacy rights.";

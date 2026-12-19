@@ -16,7 +16,7 @@ export default function Home() {
             나를 비추는 <em className="not-italic text-gold-soft">카드</em>
           </h1>
           <p className="mt-3.5 max-w-[300px] text-[15px] text-muted lg:max-w-[560px] lg:text-[17px]">
-            카드를 뽑아 해석을 읽고, 만난 카드를 78장 컬렉션에 모아 보세요.
+            오늘의 카드를 뽑아 보세요. 어떤 이야기가 담겨 있을까요?
           </p>
           <div className="mt-6 lg:mt-9 lg:flex lg:gap-3.5">
             <Link to={{ name: "reading" }} className="btn btn-gold w-full lg:w-auto">

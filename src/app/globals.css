@@ -23,6 +23,7 @@ html {
 }
 
 body {
+  touch-action: pan-x pan-y;
   background: var(--color-ink-0);
   color: var(--color-cream);
   font-family: var(--font-sans);

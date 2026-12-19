@@ -47,7 +47,7 @@ const chosun = localFont({
 const SITE_NAME = "아르카 타로";
 const SITE_TITLE = "아르카 타로: 하루 한 장, 나를 비추는 카드 78장";
 const SITE_DESCRIPTION =
-  "78장의 타로 카드를 정방향과 역방향으로, 사랑·일·나 자신·건강·금전 다섯 가지 주제에 맞추어 한국어로 풀어냅니다. 오늘의 카드를 무료로 뽑으며 조용히 나를 돌아볼 수 있습니다.";
+  "오늘의 타로 카드를 무료로 뽑아 보세요. 카드 78장의 정방향과 역방향을 사랑, 일, 나 자신, 건강, 금전 다섯 가지 주제로 풀어 드려요.";
 const EN_SITE_NAME = "Arca Tarot";
 const EN_SITE_TITLE = "Arca Tarot — One card a day, 78 cards for reflection";
 const EN_SITE_DESCRIPTION =
@@ -128,6 +128,8 @@ export const viewport: Viewport = {
   themeColor: "#14110d",
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default async function RootLayout({

@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const from = process.env.INQUIRY_FROM_EMAIL;
   const to = process.env.INQUIRY_RECIPIENT_EMAIL ?? operator.contactEmail;
   if (!apiKey || !from) {
-    return NextResponse.json({ error: "문의 접수 기능을 준비하고 있습니다." }, { status: 503 });
+    return NextResponse.json({ error: "문의 접수 기능을 준비하고 있어요." }, { status: 503 });
   }
 
   const inquiry = validation.value;
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     });
   } catch {
     return NextResponse.json(
-      { error: "접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요." },
+      { error: "문의를 접수하지 못했어요. 잠시 후 다시 시도해 주세요." },
       { status: 502 },
     );
   }
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
   if (!response.ok) {
     console.error(`[inquiry] 메일 발송 실패: ${response.status}`);
     return NextResponse.json(
-      { error: "접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요." },
+      { error: "문의를 접수하지 못했어요. 잠시 후 다시 시도해 주세요." },
       { status: 502 },
     );
   }

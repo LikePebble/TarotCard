@@ -281,7 +281,7 @@ export function ReadingChoice() {
           />
           <span>{streak.text}</span>
           {streak.isBest ? (
-            <span className="text-gold-soft">{english ? "· Your longest streak" : "· 최장 기록입니다"}</span>
+            <span className="text-gold-soft">{english ? "· Your longest streak" : "(최장 기록)"}</span>
           ) : null}
         </p>
       ) : null}
@@ -294,8 +294,8 @@ export function ReadingChoice() {
         // 결과로 이어 준다. 여기서 리딩 하나를 골라 줄 이유가 없다.
         note={
           oneExhausted
-            ? (english ? "You've already received today's reading · view it again" : "오늘의 흐름은 이미 받으셨습니다 · 다시 보기")
-            : (english ? "Draw one card to reflect on the current of your day." : "한 장을 뽑아 오늘의 흐름을 가만히 들여다봅니다.")
+            ? (english ? "You've already received today's reading · view it again" : "오늘 뽑은 카드 다시 보기")
+            : (english ? "Draw one card to reflect on the current of your day." : "궁금한 주제를 고르고 카드 한 장을 뽑아 보세요.")
         }
         noteToned={oneExhausted}
         ticketNote={ticketsReady ? ticketNoticeLinesOf(tickets, locale) : null}
@@ -304,9 +304,9 @@ export function ReadingChoice() {
         pendingBacks={oneExhausted ? 0 : 1}
         aria={
           oneExhausted
-            ? (english ? `Card of the day, view ${todayFaces.length} card${todayFaces.length === 1 ? "" : "s"} received today` : `오늘의 카드, 오늘 받으신 ${todayFaces.length}장 다시 보기`)
+            ? (english ? `Card of the day, view ${todayFaces.length} card${todayFaces.length === 1 ? "" : "s"} received today` : `오늘 뽑은 카드 ${todayFaces.length}장 다시 보기`)
             : todayFaces.length > 0
-              ? (english ? `Card of the day, ${todayFaces.length} card${todayFaces.length === 1 ? "" : "s"} received today · draw again` : `오늘의 카드, 오늘 ${todayFaces.length}장 받으셨습니다 · 새로 뽑기`)
+              ? (english ? `Card of the day, ${todayFaces.length} card${todayFaces.length === 1 ? "" : "s"} received today · draw again` : `오늘 카드 ${todayFaces.length}장을 뽑았어요. 다른 주제 고르기`)
               : (english ? "Card of the day" : "오늘의 카드")
         }
         onStart={() => choose("one")}
@@ -327,10 +327,10 @@ export function ReadingChoice() {
             // 카드로 결정됐다")은 여전히 금지지만, 명사 자체는 사주·타로에서
             // 관용적으로 쓰는 말이라 서비스 안에서 허용한다. 예측하지 않는다는
             // 고지는 약관 제5조가 맡는다.
-            ? (english ? "You've already received this week's reading · view it" : "이번 주의 운명은 이미 받으셨습니다 · 결과 보기")
+            ? (english ? "You've already received this week's reading · view it" : "이번 주에 뽑은 세 장 다시 보기")
             : retainedThree
-              ? (english ? "You've already received this week's reading" : "이번 주의 운명은 이미 받으셨습니다")
-              : (english ? "Draw three cards to look back on your past and present, and read this week from several angles." : "세 장으로 과거와 현재를 돌아보고, 이번 주의 운명을 여러 각도에서 읽습니다.")
+              ? (english ? "You've already received this week's reading" : "이번 주에는 이미 세 장을 뽑았어요")
+              : (english ? "Draw three cards to look back on your past and present, and read this week from several angles." : "카드 세 장으로 지난 일과 지금의 고민, 앞으로의 선택을 살펴보세요.")
         }
         noteToned={blockedThree !== undefined || retainedThree}
         faces={
@@ -348,7 +348,7 @@ export function ReadingChoice() {
           blockedThree
             ? (english ? "View this week's past, present, and future result" : "이번 주 과거 현재 미래 결과 보기")
             : retainedThree
-              ? (english ? "Past, present, and future already received this week" : "과거 현재 미래, 이번 주는 이미 받았습니다")
+              ? (english ? "Past, present, and future already received this week" : "과거, 현재, 미래 카드는 이번 주에 이미 뽑았어요")
               : (english ? "This week's past, present, and future" : "이번 주 과거 현재 미래")
         }
         onStart={() => choose("three")}

@@ -1,4 +1,4 @@
-type Command = "status" | "buy" | "restore" | "privacy" | "banner:on" | "banner:off" | "banner:pause" | "banner:resume" | "back:on" | "back:off" | "theme:dark" | "theme:light";
+type Command = `widget:${string}` | "status" | "buy" | "restore" | "privacy" | "banner:on" | "banner:off" | "banner:pause" | "banner:resume" | "back:on" | "back:off";
 type Channel = { postMessage(command: Command): void };
 
 export function send(command: Command): boolean {

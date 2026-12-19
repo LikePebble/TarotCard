@@ -36,6 +36,8 @@ export function artUrl(deckId: string, card: Card): string {
 
 /** 카드 뒷면 주소. 뒷면 그림이 없는 덱은 `null`이고, 화면이 CSS 뒷면으로 떨어진다. */
 export function cardBackUrl(deckId: string): string | null {
-  const back = deckById(deckId).cardBack;
+  const deck = deckById(deckId);
+  if (standalone && deck.id === "classic") return "/decks/classic/card-back.webp";
+  const back = deck.cardBack;
   return back == null ? null : withBase(deckId, back);
 }

@@ -1,4 +1,5 @@
-import { listenBack } from "@platform";
+import { connectWidget } from "./platform/widget";
+import { listenBack, standalone } from "@platform";
 import { useEffect } from "react";
 import type { FocusId } from "@data/focus";
 import { useNav } from "./Router";
@@ -18,7 +19,17 @@ import { useStore } from "./store/useStore";
 
 export default function App() {
   const { store, ready, update } = useStore();
-  const { route, depth, goBack } = useNav();
+  const { route, depth, goBack, goTab, navigate } = useNav();
+
+  useEffect(() => {
+    if (!standalone || !ready) return;
+    return connectWidget(store, (target) => {
+      // 위젯을 여러 번 눌러도 뒤로 가면 리딩 선택 화면으로 돌아옵니다.
+      goTab({ name: "home" });
+      navigate({ name: "reading" });
+      navigate(target);
+    });
+  }, [ready, store, goTab, navigate]);
 
   // 토스 내비바 뒤로가기와 안드로이드 백버튼. 리스너를 등록하면 기본 동작(종료)이
   // 막히므로 스택이 쌓였을 때만 등록해 하나 걷고, 루트에서는 등록하지 않아 종료되게 둔다.

@@ -23,6 +23,13 @@ final class Scene: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = Reader()
         self.window = window
         window.makeKeyAndVisible()
+        self.scene(scene, openURLContexts: options.urlContexts)
+    }
+
+    func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        if contexts.contains(where: { $0.url.absoluteString == "arca-tarot://today" }) {
+            (window?.rootViewController as? Reader)?.openToday()
+        }
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
@@ -34,17 +41,17 @@ final class Assets: NSObject, WKURLSchemeHandler {
     static let entry = URL(string: "arca://local/index.html")!
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         guard let url = task.request.url, url.host == "local",
-              let root = Bundle.main.resourceURL?.appendingPathComponent("web") else {
+              let root = Bundle.main.resourceURL?.appendingPathComponent("web").resolvingSymlinksInPath() else {
             task.didFailWithError(URLError(.badURL)); return
         }
-        let file = root.appendingPathComponent(url.path).standardizedFileURL
+        let file = root.appendingPathComponent(url.path).resolvingSymlinksInPath()
         guard file.path.hasPrefix(root.path + "/"), let data = try? Data(contentsOf: file) else {
             task.didFailWithError(URLError(.fileDoesNotExist)); return
         }
         let ext = file.pathExtension
-        let mime = ["js": "text/javascript", "css": "text/css", "woff2": "font/woff2", "webp": "image/webp"][ext]
+        let mime = ["html": "text/html", "js": "text/javascript", "css": "text/css", "woff2": "font/woff2", "webp": "image/webp"][ext]
             ?? UTType(filenameExtension: ext)?.preferredMIMEType ?? "application/octet-stream"
-        task.didReceive(URLResponse(url: url, mimeType: mime, expectedContentLength: data.count, textEncodingName: nil))
+        task.didReceive(URLResponse(url: url, mimeType: mime, expectedContentLength: data.count, textEncodingName: mime.hasPrefix("text/") ? "utf-8" : nil))
         task.didReceive(data)
         task.didFinish()
     }
@@ -63,13 +70,21 @@ final class Reader: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
             owner?.userContentController(controller, didReceive: message)
         }
     }
+    private var pendingToday = false
+    private var widgetReady = false
+    func openToday() {
+        if !widgetReady { pendingToday = true; return }
+        pendingToday = false
+        web.evaluateJavaScript("window.dispatchEvent(new Event('arca-today'))")
+    }
+
     private let stack = UIStackView()
     private var banner: BannerView?
     private var bannerSlot: UIView?
     private var nextRequest: TimeInterval = 0
     private(set) var wantsBanner = false
     private(set) var consentStarted = false
-    private var adsReady = false
+    private var adsStarted = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -79,7 +94,13 @@ final class Reader: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
         web.scrollView.contentInsetAdjustmentBehavior = .never
-        view.backgroundColor = UIColor(red: 0.97, green: 0.95, blue: 0.91, alpha: 1)
+        web.scrollView.pinchGestureRecognizer?.isEnabled = false
+        let ink = UIColor(red: 20/255, green: 17/255, blue: 13/255, alpha: 1)
+        view.backgroundColor = ink
+        web.isOpaque = false
+        web.backgroundColor = ink
+        web.scrollView.backgroundColor = ink
+        web.underPageBackgroundColor = ink
         stack.axis = .vertical
         stack.translatesAutoresizingMaskIntoConstraints = false
         stack.addArrangedSubview(web)
@@ -91,7 +112,17 @@ final class Reader: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
             stack.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
             stack.trailingAnchor.constraint(equalTo: guide.trailingAnchor)
         ])
-        web.load(URLRequest(url: Assets.entry))
+        retry.setTitle("화면을 불러오지 못했어요. 다시 시도", for: .normal)
+        retry.tintColor = .systemYellow
+        retry.translatesAutoresizingMaskIntoConstraints = false
+        retry.addTarget(self, action: #selector(loadHome), for: .touchUpInside)
+        view.addSubview(retry)
+        NSLayoutConstraint.activate([
+            retry.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
+            retry.centerYAnchor.constraint(equalTo: guide.centerYAnchor),
+            retry.heightAnchor.constraint(greaterThanOrEqualToConstant: 48)
+        ])
+        loadHome()
         store.changed = { [weak self] in self?.publish() }
         if NSClassFromString("XCTestCase") == nil { store.start() }
     }
@@ -106,21 +137,44 @@ final class Reader: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
         decisionHandler(action.request.url == Assets.entry && action.targetFrame?.isMainFrame == true ? .allow : .cancel)
     }
 
+    private let retry = UIButton(type: .system)
+    private var startupCheck: Task<Void, Never>?
+
+    @objc private func loadHome() {
+        widgetReady = false
+        retry.isHidden = true
+        startupCheck?.cancel()
+        web.load(URLRequest(url: Assets.entry))
+        startupCheck = Task { [weak self] in
+            for _ in 0..<30 {
+                do { try await Task.sleep(nanoseconds: 300_000_000) } catch { return }
+                guard let self else { return }
+                let ready = try? await web.evaluateJavaScript("!!document.querySelector('#root > *')")
+                if Task.isCancelled || ready as? Bool == true { return }
+            }
+            self?.retry.isHidden = false
+        }
+    }
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         wantsBanner = false
         renderAd()
-        webView.reload()
+        loadHome()
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url == Assets.entry,
               let command = message.body as? String else { return }
+        if command == "widget:ready" {
+            widgetReady = true
+            if pendingToday { openToday() }
+            return
+        }
+        if command.hasPrefix("widget:") {
+            WidgetBridge.sync(String(command.dropFirst(7)))
+            return
+        }
         switch command {
-        case "theme:dark", "theme:light":
-            let light = command == "theme:light"
-            overrideUserInterfaceStyle = light ? .light : .dark
-            view.backgroundColor = light ? UIColor(red: 0.97, green: 0.95, blue: 0.91, alpha: 1)
-                                         : UIColor(red: 0.08, green: 0.07, blue: 0.05, alpha: 1)
         case "banner:on":
             wantsBanner = true
             if store.owned == false, !store.busy, bannerSlot == nil,
@@ -142,7 +196,7 @@ final class Reader: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
                 do {
                     try await ConsentForm.presentPrivacyOptionsForm(from: self)
                     publish()
-                } catch { publish("광고 설정을 열 수 없습니다.") }
+                } catch { publish("광고 설정을 열 수 없어요.") }
             }
         case "buy", "restore", "status":
             Task { await store.perform(command) }
@@ -197,18 +251,20 @@ final class Reader: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
                     if error == nil {
                         try? await ConsentForm.loadAndPresentIfRequired(from: self)
                     }
-                    guard ConsentInformation.shared.canRequestAds else {
+                    guard self.store.owned == false, !self.store.busy, self.bannerSlot != nil,
+                          ConsentInformation.shared.canRequestAds else {
                         self.removeBanner()
                         self.consentStarted = false
                         return
                     }
-                    await MobileAds.shared.start()
-                    self.adsReady = true
+                    // AdMob 단독 사용. 중개 어댑터의 완료 콜백을 기다리면 첫 배너가 시간 초과될 수 있다.
+                    MobileAds.shared.start(completionHandler: nil)
+                    self.adsStarted = true
                     self.publish()
                 }
             }
         }
-        guard adsReady, ConsentInformation.shared.canRequestAds,
+        guard adsStarted, ConsentInformation.shared.canRequestAds,
               let id = Bundle.main.object(forInfoDictionaryKey: "ArcaBannerID") as? String else { return }
         let ad = BannerView(adSize: AdSizeBanner)
         ad.isHidden = true

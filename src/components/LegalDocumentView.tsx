@@ -74,7 +74,7 @@ export function LegalDocumentView({
           <p className="mt-2.5 text-[14px] leading-[1.85] text-body lg:text-[15.5px]">
             {english
               ? "Previous revisions are listed below, with the latest version first."
-              : "지금까지의 개정 내용입니다. 최신 판이 맨 위에 있습니다."}
+              : "최근에 바뀐 내용부터 확인할 수 있어요."}
           </p>
           <ol className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-ink-1 lg:rounded-[14px]">
             {doc.revisions.map((rev) => (

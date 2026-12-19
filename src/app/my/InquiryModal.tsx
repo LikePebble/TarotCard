@@ -79,7 +79,7 @@ export function InquiryModal({ onClose }: { onClose: () => void }) {
         setError(
           english
             ? "We couldn't submit your inquiry. Please try again shortly."
-            : result?.error ?? "접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.",
+            : result?.error ?? "문의를 접수하지 못했어요. 잠시 후 다시 시도해 주세요.",
         );
         setSubmitState("idle");
         return;
@@ -135,20 +135,20 @@ export function InquiryModal({ onClose }: { onClose: () => void }) {
             <div className="py-5 text-center" role="status">
               <CheckCircle size={42} className="mx-auto text-gold-soft" aria-hidden />
               <p className="mt-4 font-display text-[20px] font-semibold">
-                {english ? "Your inquiry has been submitted" : "접수가 완료됐습니다"}
+                {english ? "Your inquiry has been submitted" : "접수가 완료됐어요"}
               </p>
               <p id="inquiry-modal-description" className="mt-2 text-[13.5px] leading-relaxed text-muted">
                 {user
                   ? english
                     ? "We'll reply using the contact information you provided or your account email."
-                    : "남겨 주신 연락처 또는 로그인 계정 이메일로 답변드리겠습니다."
+                    : "남겨 주신 연락처 또는 로그인 계정 이메일로 답변해 드릴게요."
                   : responseContact
                     ? english
                       ? "We'll reply using the contact information you provided."
-                      : "남겨 주신 연락처로 답변드리겠습니다."
+                      : "남겨 주신 연락처로 답변해 드릴게요."
                     : english
                       ? "Your feedback has been received."
-                      : "남겨 주신 의견을 접수했습니다."}
+                      : "남겨 주신 의견을 접수했어요."}
               </p>
               <button type="button" onClick={onClose} className="btn btn-gold mt-6 min-h-11 px-7">
                 {english ? "Done" : "확인"}
@@ -215,10 +215,10 @@ export function InquiryModal({ onClose }: { onClose: () => void }) {
                 {user
                   ? english
                     ? "Leave this blank to receive a reply at your account email."
-                    : "비워 두면 로그인 계정 이메일로 답변드립니다."
+                    : "비워 두면 로그인 계정 이메일로 답변해 드릴게요."
                   : english
                     ? "Leave this blank to submit feedback without a reply."
-                    : "비워 두면 답변 없이 의견만 접수됩니다."}
+                    : "연락처를 비워 두면 답변을 받을 수 없어요."}
               </p>
 
               {error ? (
@@ -230,11 +230,11 @@ export function InquiryModal({ onClose }: { onClose: () => void }) {
               <p className="mt-4 text-[11.5px] leading-relaxed text-muted">
                 {english
                   ? "Submission details are used only to handle and reply to your inquiry. See our "
-                  : "접수 정보는 문의 처리와 답변에만 사용됩니다. 자세한 내용은 "}
+                  : "입력한 정보는 문의를 처리하고 답변할 때만 써요. 자세한 내용은 "}
                 <Link href="/privacy" className="underline underline-offset-2 hover:text-cream">
                   {english ? "Privacy Policy" : "개인정보처리방침"}
                 </Link>
-                {english ? " for details." : "에서 확인할 수 있습니다."}
+                {english ? " for details." : "에서 확인할 수 있어요."}
               </p>
 
               <button

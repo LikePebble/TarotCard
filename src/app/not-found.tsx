@@ -15,10 +15,10 @@ export default async function NotFound() {
         404
       </p>
       <h1 className="mt-2 font-display text-[19px] font-semibold lg:text-[24px]">
-        {english ? "Page not found" : "찾으시는 페이지가 없습니다"}
+        {english ? "Page not found" : "찾으시는 페이지가 없어요"}
       </h1>
       <p className="mt-2 text-[13.5px] text-muted lg:text-[15px]">
-        {english ? "The address may have changed or the page may have been removed." : "주소가 바뀌었거나 삭제된 화면일 수 있습니다."}
+        {english ? "The address may have changed or the page may have been removed." : "주소가 바뀌었거나 삭제된 화면일 수 있어요."}
       </p>
       <div className="mt-7 flex gap-2.5">
         <Link href="/" className="btn btn-gold">

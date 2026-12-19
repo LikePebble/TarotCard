@@ -140,8 +140,8 @@ describe("shareNoticeOf", () => {
   });
 
   it("복사와 실패는 알린다", () => {
-    expect(shareNoticeOf("copied")).toBe("링크를 복사했습니다");
-    expect(shareNoticeOf("failed")).toContain("공유하지 못했습니다");
+    expect(shareNoticeOf("copied")).toBe("링크를 복사했어요");
+    expect(shareNoticeOf("failed")).toContain("공유하지 못했어요");
   });
 
   it("영어 결과 안내를 돌려준다", () => {

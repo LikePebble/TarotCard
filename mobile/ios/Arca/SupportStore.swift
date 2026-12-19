@@ -57,7 +57,7 @@ final class SupportStore {
             if command == "restore" { try await AppStore.sync() }
             await refresh()
             guard owned == false else { return }
-            if command == "restore" { message = "이 계정에서 복원할 구매를 찾지 못했습니다." }
+            if command == "restore" { message = "이 계정에서 복원할 구매를 찾지 못했어요." }
             if command != "buy" {
                 product = try await Product.products(for: [sku]).first { $0.id == sku && $0.type == .nonConsumable }
                 return
@@ -70,12 +70,12 @@ final class SupportStore {
                 pending = false
                 changed?()
                 await tx.finish()
-            case .userCancelled: message = "결제를 취소했습니다."
+            case .userCancelled: message = "결제를 취소했어요."
             case .pending: pending = true
-            default: message = "결제를 확인하지 못했습니다. 구매 복원을 이용해 주세요."
+            default: message = "결제를 확인하지 못했어요. 구매 복원을 이용해 주세요."
             }
         } catch {
-            message = "스토어와 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."
+            message = "스토어와 연결하지 못했어요. 잠시 후 다시 시도해 주세요."
         }
     }
 }

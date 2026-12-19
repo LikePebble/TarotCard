@@ -131,7 +131,7 @@ describe("POST /api/inquiries", () => {
 
     expect(response.status).toBe(502);
     await expect(response.json()).resolves.toEqual({
-      error: "접수 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.",
+      error: "문의를 접수하지 못했어요. 잠시 후 다시 시도해 주세요.",
     });
   });
 

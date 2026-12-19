@@ -32,7 +32,7 @@ final class SupportStore implements BillingClientStateListener {
                         revision++;
                         apply(purchases);
                     } else if (result.getResponseCode() == BillingClient.BillingResponseCode.USER_CANCELED) {
-                        message = "결제를 취소했습니다.";
+                        message = "결제를 취소했어요.";
                         changed.run();
                     } else refresh(false);
                 })).build();
@@ -121,7 +121,7 @@ final class SupportStore implements BillingClientStateListener {
                 continue;
             }
             if (p.getPurchaseState() != Purchase.PurchaseState.PURCHASED || !verified(p)) {
-                message = "결제를 확인하지 못했습니다. 구매 복원을 이용해 주세요.";
+                message = "결제를 확인하지 못했어요. 구매 복원을 이용해 주세요.";
                 unavailable();
                 return;
             }
@@ -130,7 +130,7 @@ final class SupportStore implements BillingClientStateListener {
                 billing.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder()
                         .setPurchaseToken(p.getPurchaseToken()).build(), result -> activity.runOnUiThread(() -> {
                     if (!closed && owned && result.getResponseCode() != OK) {
-                        message = "결제 확인이 지연되고 있습니다. 다시 앱을 열어 확인해 주세요.";
+                        message = "결제 확인이 늦어지고 있어요. 앱을 다시 열어 확인해 주세요.";
                         changed.run();
                     }
                 }));
@@ -138,7 +138,7 @@ final class SupportStore implements BillingClientStateListener {
             break;
         }
         if (owned || pending) message = "";
-        else if (restoring) message = "이 계정에서 복원할 구매를 찾지 못했습니다.";
+        else if (restoring) message = "이 계정에서 복원할 구매를 찾지 못했어요.";
         restoring = false;
         changed.run();
     }

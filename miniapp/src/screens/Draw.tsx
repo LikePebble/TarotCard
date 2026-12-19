@@ -238,7 +238,7 @@ export default function Draw({ focus, store, ready, update, onJournal }: Props) 
           role="alert"
           className="fixed inset-x-4 top-4 z-[60] mx-auto max-w-[520px] rounded-xl border border-line-gold bg-ink-1 px-4 py-3 text-center text-[13px] text-gold-soft shadow-xl"
         >
-          이 기기에 결과를 저장하지 못했습니다. 저장 공간을 확인한 뒤 다시 이용해 주세요.
+          이 기기에 결과를 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 이용해 주세요.
         </p>
       ) : null}
       {phase === "revealed" ? (
@@ -258,9 +258,9 @@ export default function Draw({ focus, store, ready, update, onJournal }: Props) 
           </p>
           <h1 className="mt-1.5 px-6 font-display text-[27px] font-semibold leading-[1.35] lg:text-[40px]">
             {phase === "shuffling"
-              ? "카드를 섞고 있습니다"
+              ? "카드를 섞고 있어요"
               : phase === "flipping" || chargingFanId !== null
-                ? "카드를 공개합니다"
+                ? "카드를 펼쳐 볼게요"
                 : "마음이 가는 카드를 고르세요"}
           </h1>
 
@@ -326,7 +326,7 @@ export default function Draw({ focus, store, ready, update, onJournal }: Props) 
             })}
           </div>
           <p className="px-6 text-[13px] text-muted lg:hidden">
-            {phase === "shuffling" ? "화면을 누르면 바로 펼칩니다" : "카드를 눌러 뒤집습니다"}
+            {phase === "shuffling" ? "바로 펼치려면 화면을 눌러 주세요" : "마음이 가는 카드를 눌러 보세요"}
           </p>
         </main>
       ) : (

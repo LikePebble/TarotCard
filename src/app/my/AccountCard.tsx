@@ -24,14 +24,14 @@ function syncLine(state: SyncState, lastSyncedAt: string | null, english: boolea
     return "Your records are kept with your account";
   }
   if (state === "syncing") return "동기화 중…";
-  if (state === "error") return "동기화 대기 중 · 연결되면 자동으로 올라갑니다";
+  if (state === "error") return "인터넷에 연결되면 다시 동기화해요";
   if (lastSyncedAt) {
     const d = new Date(lastSyncedAt);
     const hh = String(d.getHours()).padStart(2, "0");
     const mm = String(d.getMinutes()).padStart(2, "0");
     return `마지막 동기화 ${hh}:${mm}`;
   }
-  return "기록이 계정에 보관됩니다";
+  return "이 계정에 기록을 저장해요";
 }
 
 function accountProviderLabel(provider: unknown, english: boolean): string {
@@ -67,7 +67,7 @@ export function AccountCard() {
       const revoked = await signOutAndClear();
       if (!revoked) {
         setLogoutError(
-          english ? "The sign-out request did not reach the server. Records on this device were cleared; check your connection and try again." : "로그아웃 요청이 서버에 닿지 않았습니다. 이 기기의 기록은 정리했습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
+          english ? "The sign-out request did not reach the server. Records on this device were cleared; check your connection and try again." : "이 기기의 기록은 지웠지만 로그아웃하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.",
         );
         setSigningOut(false);
       }
@@ -127,8 +127,8 @@ export function AccountCard() {
             </span>
             <span className="text-[13px] text-muted lg:text-[14px]">
               {configured
-                ? (english ? "Sign in to keep your records safely across devices." : "로그인하면 다른 기기에서도 기록을 이어서 볼 수 있습니다.")
-                : (english ? "You can check the sign-in configuration here." : "로그인 설정 상태를 확인할 수 있습니다.")}
+                ? (english ? "Sign in to keep your records safely across devices." : "로그인하면 다른 기기에서도 기록을 이어서 볼 수 있어요.")
+                : (english ? "You can check the sign-in configuration here." : "로그인 설정 상태를 확인할 수 있어요.")}
             </span>
           </span>
         </span>
@@ -142,7 +142,7 @@ export function AccountCard() {
       {isLocalAuthDev ? (
         <div className="mt-4 border-t border-dashed border-line pt-4">
           <p className="text-[12px] text-muted">
-            로컬 개발 전용 · 실제 계정이나 동기화에는 연결되지 않습니다.
+            로컬 개발 전용 · 실제 계정이나 동기화에는 연결되지 않아요.
           </p>
           <button
             type="button"

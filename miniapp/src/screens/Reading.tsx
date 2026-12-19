@@ -56,8 +56,8 @@ export default function Reading({ store, ready }: { store: MiniStore; ready: boo
         </div>
         <p className={`mt-1 text-[13.5px] lg:text-[15px] ${oneExhausted ? "text-gold-soft" : "text-muted lg:max-w-[300px]"}`}>
           {oneExhausted
-            ? "오늘의 흐름은 이미 받으셨습니다 · 다시 보기"
-            : "한 장을 뽑아 오늘의 흐름을 가만히 들여다봅니다."}
+            ? "오늘 뽑은 카드 다시 보기"
+            : "궁금한 주제를 고르고 카드 한 장을 뽑아 보세요."}
         </p>
         {ready ? (
           <p className="mt-1.5 min-h-[17px] whitespace-pre-line text-[12.5px] text-muted lg:min-h-[19px] lg:text-[13.5px]">
@@ -72,9 +72,9 @@ export default function Reading({ store, ready }: { store: MiniStore; ready: boo
   );
 
   const aria = oneExhausted
-    ? `오늘의 카드, 오늘 받으신 ${todayOnes.length}장 다시 보기`
+    ? `오늘 뽑은 카드 ${todayOnes.length}장 다시 보기`
     : todayOnes.length > 0
-      ? `오늘의 카드, 오늘 ${todayOnes.length}장 받으셨습니다 · 새로 뽑기`
+      ? `오늘 카드 ${todayOnes.length}장을 뽑았어요. 다른 주제 고르기`
       : "오늘의 카드";
 
   return (
@@ -82,8 +82,7 @@ export default function Reading({ store, ready }: { store: MiniStore; ready: boo
       <FlowHeader backLabel="홈" step="1 / 3" contentClassName="max-w-[1060px]" />
       <main className="mx-auto w-full max-w-[1060px] px-6 pb-8 pt-3 lg:px-12 lg:pb-24 lg:pt-[88px]">
         <h1 className="font-display text-[27px] font-semibold leading-[1.35] lg:text-[40px] lg:leading-[1.3]">
-          어떤 리딩을 <br className="lg:hidden" />
-          할까요
+          오늘은 어떤 덱으로<br className="lg:hidden" /> 뽑아 볼까요?
         </h1>
         {ready ? (
           <section className="mt-5 flex items-center gap-3 rounded-2xl border border-line bg-ink-1 p-3.5 lg:mt-7 lg:rounded-[14px] lg:p-4">
@@ -95,7 +94,7 @@ export default function Reading({ store, ready }: { store: MiniStore; ready: boo
               <p className="mt-0.5 font-display text-[17px] font-semibold text-cream lg:text-[19px]">{deck.nameKo}</p>
             </div>
             <div className="flex flex-none flex-col items-end gap-1.5">
-              <p className="whitespace-nowrap text-[11px] text-gold-soft">모든 프리미엄 덱 이용 가능</p>
+              <p className="whitespace-nowrap text-[11px] text-gold-soft">모든 덱을 쓸 수 있어요</p>
               <Link
                 to={{ name: "collection" }}
                 className="inline-flex min-h-11 items-center rounded-lg border border-line-gold px-3 text-[13px] text-gold-soft hover:text-cream"

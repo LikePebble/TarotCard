@@ -40,7 +40,7 @@ export default function My({ store }: { store: MiniStore }) {
         className="mx-auto w-full min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-2 lg:max-w-[760px] lg:overflow-visible lg:px-12 lg:pb-[88px] lg:pt-[72px]"
       >
         <h1 className="font-display text-[27px] font-semibold lg:text-[40px]">MY</h1>
-        <p className="mt-1 text-[13px] text-muted lg:text-[14px]">만난 카드와 하루의 기록이 이곳에 쌓입니다.</p>
+        <p className="mt-1 text-[13px] text-muted lg:text-[14px]">지금까지 뽑은 카드와 일기를 돌아보세요.</p>
 
         <div className="mt-5 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-ink-1 lg:mt-8 lg:rounded-[16px]">
           {stats.map((s) => (
@@ -55,6 +55,7 @@ export default function My({ store }: { store: MiniStore }) {
         </div>
 
         <div className="mt-4 flex flex-col gap-2.5 lg:mt-6">
+          {standalone && <Support />}
           <Link
             to={{ name: "journal" }}
             className="flex items-center justify-between rounded-2xl border border-line bg-ink-1 p-5 transition-colors hover:border-line-gold active:scale-[0.99] lg:rounded-[14px] lg:p-6"
@@ -64,14 +65,14 @@ export default function My({ store }: { store: MiniStore }) {
               <span>
                 <span className="block font-display text-[17px] font-semibold lg:text-[19px]">일별 기록</span>
                 <span className="text-[13px] text-muted lg:text-[14px]">
-                  {days > 0 ? `달력에서 ${days}일의 기록과 일기를 봅니다` : "달력에서 리딩과 그날의 일기를 봅니다"}
+                  {days > 0 ? `일기를 쓴 날은 모두 ${days}일이에요` : "날짜를 골라 카드를 다시 보거나 일기를 써 보세요"}
                 </span>
               </span>
             </span>
             <CaretRight size={18} className="text-muted" aria-hidden />
           </Link>
 
-          {standalone ? <Support /> : (
+          {!standalone && (
             <div className="rounded-2xl border border-line bg-ink-1 p-5 opacity-60 lg:rounded-[14px] lg:p-6">
               <span className="flex items-center gap-3.5">
                 <Sparkle size={22} className="text-muted" aria-hidden />
@@ -83,7 +84,7 @@ export default function My({ store }: { store: MiniStore }) {
             </div>
           )}
 
-          <button
+          {!standalone && <button
             type="button"
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
             aria-pressed={theme === "dark"}
@@ -103,7 +104,7 @@ export default function My({ store }: { store: MiniStore }) {
               </span>
             </span>
             <CaretRight size={18} className="text-muted" aria-hidden />
-          </button>
+          </button>}
         </div>
 
         <nav aria-label="약관 및 정책" className="mt-4 flex items-center justify-center gap-1 text-[12.5px] text-muted lg:mt-6 lg:text-[13.5px]">

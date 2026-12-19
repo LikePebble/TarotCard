@@ -1,10 +1,50 @@
 # 아르카 타로 독립 앱 출시 준비
 
-[확정 범위](../handoff-2026-12-12.md) · 2026-12-12 · 로컬 개발 빌드 · 미제출
+[확정 범위](../handoff-2026-12-12.md) · 2026-12-13 · 1.0.0(1) TestFlight 및 Play 내부 테스트 배포
+
+## 2026-12-19 오늘의 타로 위젯과 한국어 문구
+
+홈 화면의 위젯 목록에서 **아르카 타로 → 오늘의 타로**를 선택합니다. iOS는 가로형 중간 크기, Android는 기본 4×2 크기입니다. 위젯은 무료이며 광고가 없습니다.
+
+- 오늘 뽑은 카드가 없으면 위젯을 눌러 주제를 고릅니다. 카드는 앱에서 직접 뽑습니다.
+- 카드가 여러 장이면 이 기기에서 오늘 마지막으로 뽑은 한 장을 보여 줍니다. 그림과 방향, 주제, 카드 이름, 정방향과 역방향별로 쓴 한 줄 해석을 표시합니다. 위젯을 누르면 횟수를 쓰지 않고 저장된 결과를 다시 엽니다.
+- 앱과 위젯은 카드 표시 정보만 공유합니다. 일기 본문과 사용자 식별자는 보내지 않습니다. 위젯의 주제와 카드 이름은 홈 화면을 보는 사람에게도 보입니다.
+- 기기의 현지 날짜로 오늘을 판단합니다. 실제 화면 갱신 시각은 운영체제에 따라 달라질 수 있습니다. [WidgetKit 갱신 안내](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date)와 [Android 위젯 안내](https://developer.android.com/develop/ui/views/appwidgets)를 참고합니다.
+
+### 로컬 검증
+
+| 환경 | 확인한 동작 |
+| --- | --- |
+| iPhone 17 시뮬레이터 | [뽑기 전](mobile-qa/widget-ios-empty.jpg)에 앱을 종료하고 위젯을 눌러 사랑을 선택했습니다. [완드 페이지 역방향](mobile-qa/widget-ios-filled.jpg)을 확인하고 앱을 다시 종료한 뒤 위젯을 눌러 [저장한 해석과 상단 테스트 배너](mobile-qa/widget-ios-reopen.jpg)를 확인했습니다. |
+| Android API 35 에뮬레이터 | [클래식 덱의 첫 카드](mobile-qa/widget-android-now.jpg)에서 츄츄의 하루로 덱을 바꾸고 다른 주제로 뽑았습니다. [가장 최근 카드](mobile-qa/widget-android-check.jpg)를 눌러 [같은 카드의 전체 해석](mobile-qa/widget-android-card2.jpg)을 확인했습니다. 기기 시간대를 바꿔 [다음 날 위젯](mobile-qa/widget-android-reset.jpg)과 [새 주제 선택 화면](mobile-qa/widget-android-nextday.jpg)을 확인한 뒤 원래 시간대로 돌렸습니다. |
+| 자동 검사 | 웹 575개, 미니앱 48개, iOS 3개 테스트와 두 TypeScript 검사를 통과했습니다. iOS에서는 네 덱의 썸네일 저장, 다음 날 조회, 초기화, 기존 구매와 복원, 환불을 확인했습니다. |
+
+웹과 토스 미니앱, 독립 앱의 한국어 화면 문구와 카드 해석을 다듬었습니다. 해석의 원전과 방향, 주제, 시점 구분은 유지했습니다. 웹과 토스의 로컬 HTTP 응답과 한국어 웹 메타데이터를 확인했습니다. Aside의 시크릿 창에 연결하지 못해 두 브라우저 화면의 조작과 확대 동작은 검증하지 못했습니다.
+
+### 실기기 배포 전
+
+- [ ] XcodeGen으로 프로젝트를 다시 만들고 앱과 위젯 확장의 서명에 같은 [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups)을 연결합니다. Release는 `kr.ai.realm.arca`와 `kr.ai.realm.arca.widget`에 `group.kr.ai.realm.arca`를 사용합니다. Debug는 `group.kr.ai.realm.arca.debug`를 사용합니다. 이번 작업은 로컬 설정까지 진행했습니다.
+- [ ] 실기기에서 자정 이후 갱신, 큰 글자, 앱 종료 후 열기, 광고 제거 구매 후 재진입을 확인합니다. 실제 자정까지 기다린 검사는 진행하지 않았습니다.
+- [ ] 츄츄의 하루에서 그림에 적힌 ‘소드 시종’과 앱의 ‘소드 페이지’ 표기가 달랐습니다. 기존 [카드 명패 수정 목록](../deck-title-ko-fixes.md)에 따라 아트 제작 단계에서 확인합니다.
+
+## 2026-12-17 광고와 광고 제거 상품
+
+- 독립 앱의 [클래식 덱 뒷면](../../public/decks/classic/card-back.webp)은 [컬렉션](mobile-qa/ios-classic-collection.jpg), 리딩과 뽑기에서 같은 파일을 쓴다. 웹과 토스의 표시 방식은 유지한다.
+- 구매 위치는 **하단 MY → 통계 아래 광고 영구 제거 → 현지 가격 · 광고 제거하기**다. [구매 복원](mobile-qa/ios-ad-free-purchase.jpg)은 같은 카드에 있다. [구매 후](mobile-qa/ios-ad-free-owned.jpg)에는 다시 구매할 수 없고 리딩 결과에 배너를 요청하지 않는다.
+- 22:11 KST [App Store Connect 상품](https://appstoreconnect.apple.com/apps/6846628750/distribution/iaps/6848655716)을 다시 열어 비소모품 `arca_support_ad_free`, 제출 준비 중, 대한민국 ₩1,100과 미국 $0.99, 신규 지역 자동 추가 꺼짐, 한·영 설명, 상위 앱과 동일한 세금 카테고리와 심사 스크린샷을 확인했다. 두 지역은 앱 판매 지역이 미설정인 상태에서 정한 상품 초안 범위다. 출시 전 앱 판매 지역과 맞춘다. 유료 앱 계약, 정산 계좌 및 한·미 세금 양식은 활성 상태다. 첫 비소모품은 [새 앱 버전과 함께 심사](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase)에 제출한다.
+- [Play Console 일회성 제품](https://play.google.com/console/u/0/developers/8819816182474457820/app/4975011636294593328/one-time-products)은 Google Payments 판매자 계정 설정이 필요해 접근할 수 없었다. 계정 변경과 상품 등록은 하지 않았다.
+- AdMob 단독 구성에서 구매 및 동의 확인 후 초기화를 시작하고 바로 배너를 요청한다. 중개 도입 시 [iOS](https://developers.google.com/admob/ios/quick-start)와 [Android](https://developers.google.com/admob/android/quick-start)의 초기화 완료 대기와 8초 제한을 함께 재검토한다. iPhone 17 별도 디버그 실행에서 테스트 ID로 요청하고 8초 후 빈 공간을 회수했다. 광고 도메인이 0.0.0.0으로 해석되는 환경에서 소재 노출은 확인하지 못했다.
+- iPhone 17 로컬 StoreKit 테스트 2개에서 MY 구매와 광고 초기화 차단, 새 저장소 객체에서 권한 조회, 복원, 환불을 확인했다. TestFlight 실기기 구매와 실제 광고 게재는 미검증이다. 양쪽 로컬 Release 빌드에서 운영 광고 ID와 상품 ID, 뒷면을 확인했다. 변경본은 서명·업로드하지 않았으며 기존 배포 빌드 2와 구분해 다음 빌드 번호를 사용한다.
+
+## 1.0.0(2) 첫 화면 수정
+
+- ~~독립 앱은 밝은 화면으로 시작하고 MY에서 테마를 바꾼다.~~ → iPhone 첫 실행에서 본문이 비는 제보와 블랙 테마 고정 요청에 따라 두 독립 앱 모두 기존 저장값과 관계없이 어두운 화면만 사용한다. 토스판은 기존 정책을 유지한다.
+- iOS의 앱 내부 경로 검사를 통일했다. 독립 앱은 첫 HTML에 실행 코드와 스타일을 묶고 스크립트 해시를 검증한다. iOS에서 화면이 뜨지 않으면 다시 시도 버튼을 표시한다. 기존 저장소 주소와 일기 데이터는 바꾸지 않았다.
+- [iPhone 17 Pro Max 시뮬레이터](mobile-qa/ios-dark-2.png)와 [Android 에뮬레이터](mobile-qa/android-dark-2.png)에서 확인했다. 빌드 1의 실기기 빈 화면은 시뮬레이터에서 재현되지 않았다.
 
 ## 제품과 과금
 
-- 잠정 앱 ID는 양쪽 모두 `kr.ai.realm.arca`이며 디버그는 `.debug`를 붙인다. 등록 가능 여부와 서명 팀은 미확인이다. iPhone iOS 16 이상, Android API 26 이상으로 설정했다.
+- 등록한 앱 ID는 양쪽 모두 `kr.ai.realm.arca`이며 디버그는 `.debug`를 붙인다. iPhone iOS 16 이상, Android API 26 이상으로 설정했다.
 - 상품 ID는 양쪽 모두 `arca_support_ad_free`. 미국 가격 **USD 0.99**의 비소모성 1회 구매다. 스토어에서 받은 현지 가격만 MY의 구매 버튼에 표시한다. 상품 조회 실패 시 복원과 재시도를 제공한다.
 - 하루 세 주제, 주제별 한 번, 덱 네 종, 기기 일기와 도감은 모두 무료다. 스토어 간 권한과 웹·토스 기록은 공유하지 않는다. 앱 데이터 삭제 전에는 일기 소실에 유의한다.
 - ~~결과의 본문 끝이 화면에 들어온 후 네이티브 하단 배너 한 개를 요청한다.~~ → 2026-12-12 노출 위치 변경 요청에 따라 결과를 열 때 스크롤 없이 상단 고정 배너 한 개를 요청한다. 상태 표시줄 아래에 배치하고 뒤로가기 영역과 16pt(iOS) 또는 16dp(Android)를 띄운다. 카드 확대와 일기 입력 중, 화면 이탈, 소유 여부 미확인, 광고 요청 불허, 구매 완료 시 숨긴다. 앱 화면은 광고 SDK에 리딩 주제나 일기 본문을 보내지 않는다.
@@ -72,7 +112,8 @@ xcodebuild -scheme Arca -destination 'platform=iOS Simulator,name=iPhone 17' -pa
 ## 출시 전 확인
 
 - [ ] 앱 ID와 버전, 운영자 정보, 판매 자격, 세금·정산 계약, 지원 연락처 및 서명 설정을 확인한다. 아트·아이콘·폰트의 개인 제작자 기준 상업용 앱 재배포 권리와 표시 조건은 별도로 확인한다.
-- [ ] App Store Connect에서는 비소모품, Play Console에서는 소비하지 않는 일회성 상품으로 동일 ID와 미국 가격을 등록한다. Play 구매 옵션은 기본 구매 한 가지로 둔다. 앱 안에서 현지 가격이 일치하는지 확인한다.
+- [x] App Store Connect에서 광고 제거 비소모품을 등록했다.
+- [ ] Play Console에서는 소비하지 않는 일회성 상품으로 동일 ID와 미국 가격을 등록한다. Play 구매 옵션은 기본 구매 한 가지로 둔다. 두 플랫폼에서 실제 현지 가격을 확인한다.
 - [x] AdMob OS별 앱과 배너 단위를 등록했다. iOS Release와 Android release에 운영 ID를 지정했다. 별도 빌드 환경에서 `ADMOB_APP_ID`, `ADMOB_BANNER_ID`를 덮어쓰는 경우 위 표와 대조한다.
 - [ ] Android Gradle 속성 `PLAY_PUBLIC_KEY`에 앱의 Base64 라이선스 공개키를 지정한다. 서명 키나 비밀번호를 저장소에 넣지 않는다.
 - [ ] AdMob에서 스토어 연결, app-ads.txt 확인, 앱 검토와 개인정보 보호 메시지 설정을 마친다. [iOS 동의 관리](https://developers.google.com/admob/ios/privacy)와 [Android 동의 관리](https://developers.google.com/admob/android/privacy)에 따라 동의, 거부, 설정 변경, 무응답, 광고 없음과 키보드 전환을 실기기에서 확인한다.

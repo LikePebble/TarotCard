@@ -8,9 +8,9 @@ import { TabBar } from "@/components/TabBar";
 import { getLegalDocument } from "@/data/legal";
 import { localeFromHeaders } from "@/lib/locale";
 
-const TITLE = "이용약관 — 아르카 타로";
+const TITLE = "이용약관 - 아르카 타로";
 const DESCRIPTION =
-  "아르카 타로 서비스의 이용약관입니다. 타로 해석의 성격과 한계, 계정과 기록, 콘텐츠 저작권, 광고에 관한 사항을 안내합니다.";
+  "아르카 타로 서비스의 이용약관이에요. 타로 해석의 성격과 한계, 계정과 기록, 콘텐츠 저작권, 광고에 관한 사항을 안내해요.";
 const EN_TITLE = "Terms of Service — Arca Tarot";
 const EN_DESCRIPTION =
   "The Terms of Service for Arca Tarot, including the nature and limits of tarot interpretations, accounts, records, copyright, and advertising.";

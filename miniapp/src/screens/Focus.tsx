@@ -21,10 +21,10 @@ export default function Focus({ store, ready }: { store: MiniStore; ready: boole
       <FlowHeader backLabel="리딩" step="2 / 3" contentClassName="max-w-[860px]" />
       <main className="mx-auto w-full max-w-[860px] px-6 pb-8 pt-3 lg:px-12 lg:pb-24 lg:pt-[88px]">
         <p className="min-h-[21px] text-[13px] text-muted lg:mb-3.5 lg:text-[14px]">
-          <b className="font-medium text-gold">오늘의 카드</b>를 뽑습니다
+          <b className="font-medium text-gold">오늘의 카드</b>를 뽑아 보세요
         </p>
         <h1 className="mt-1 font-display text-[27px] font-semibold leading-[1.35] lg:mt-0 lg:text-[40px] lg:leading-[1.3]">
-          무엇이 궁금한가요
+          무엇이 궁금한가요?
         </h1>
         <p className="mt-2.5 min-h-[19px] whitespace-pre-line text-[13px] text-muted lg:mt-3.5 lg:text-[14px]">
           {ready ? ticketNoticeLinesOf(remaining) : ""}
@@ -41,11 +41,11 @@ export default function Focus({ store, ready }: { store: MiniStore; ready: boole
                       key={option.id}
                       type="button"
                       onClick={() => navigate({ name: "result", readingId: existing.id })}
-                      aria-label={`${option.label}, 오늘 받은 결과 보기`}
+                      aria-label={`${option.label}, 오늘 뽑은 카드 보기`}
                       className={row}
                     >
                       <span className={`${labelClass} group-hover:text-gold-soft`}>{option.label}</span>
-                      <span className={`${noteClass} text-gold-soft`}>오늘 받았습니다 · 결과 보기</span>
+                      <span className={`${noteClass} text-gold-soft`}>오늘 뽑은 카드 보기</span>
                     </button>
                   );
                 }
@@ -57,11 +57,11 @@ export default function Focus({ store, ready }: { store: MiniStore; ready: boole
                       key={option.id}
                       type="button"
                       disabled
-                      aria-label={`${option.label}, 오늘은 여기까지입니다`}
+                      aria-label={`${option.label}, 내일 다시 뽑을 수 있어요`}
                       className={`${row} cursor-not-allowed opacity-45`}
                     >
                       <span className={labelClass}>{option.label}</span>
-                      <span className={`${noteClass} text-muted`}>오늘은 여기까지</span>
+                      <span className={`${noteClass} text-muted`}>내일 다시 뽑기</span>
                     </button>
                   );
                 }

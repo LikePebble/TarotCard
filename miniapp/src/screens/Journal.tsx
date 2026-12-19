@@ -63,7 +63,7 @@ export default function Journal({ store, ready }: { store: MiniStore; ready: boo
         className="mx-auto w-full min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-1 lg:max-w-[760px] lg:overflow-visible lg:px-12 lg:pb-[88px] lg:pt-6"
       >
         <h1 className="font-display text-[27px] font-semibold lg:text-[36px]">일별 기록</h1>
-        <p className="mt-1 text-[13px] text-muted lg:text-[14px]">매일의 카드와 마음을 달력에 모아 둡니다.</p>
+        <p className="mt-1 text-[13px] text-muted lg:text-[14px]">날짜를 골라 그날 뽑은 카드와 일기를 확인해 보세요.</p>
 
         {!ready ? (
           <div className="mt-6 h-[420px] animate-pulse rounded-2xl border border-line bg-ink-1 motion-reduce:animate-none lg:rounded-[18px]" aria-hidden />
@@ -73,9 +73,9 @@ export default function Journal({ store, ready }: { store: MiniStore; ready: boo
             {recent.length === 0 ? (
               <div className="mt-6 flex flex-col items-center rounded-2xl border border-line bg-ink-1 px-6 py-10 text-center lg:rounded-[18px]">
                 <Notebook size={28} className="text-gold-soft" aria-hidden />
-                <p className="mt-3 font-display text-lg font-semibold lg:text-[21px]">아직 기록이 없습니다</p>
+                <p className="mt-3 font-display text-lg font-semibold lg:text-[21px]">아직 기록이 없어요</p>
                 <p className="mt-1 max-w-[320px] text-[13.5px] text-muted lg:text-[15px]">
-                  리딩을 하면 그날이 달력에 표시되고, 어느 날이든 눌러 일기를 남길 수 있습니다.
+                  카드를 뽑은 날은 달력에 표시해요. 카드를 뽑지 않은 날에도 일기를 쓸 수 있어요.
                 </p>
                 <Link to={{ name: "reading" }} className="btn btn-gold mt-5">
                   리딩 시작하기

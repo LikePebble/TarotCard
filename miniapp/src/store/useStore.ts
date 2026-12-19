@@ -1,3 +1,5 @@
+import { standalone } from "@platform";
+import { syncWidget } from "../platform/widget";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadStore, saveStore } from "./storage";
 import { emptyStore, type MiniStore } from "./types";
@@ -16,6 +18,7 @@ export function useStore() {
         setStore(result.store);
         setLoaded(result.loaded);
         setReady(true);
+        if (standalone && result.loaded) syncWidget(result.store);
       }
     });
     return () => {
@@ -30,7 +33,9 @@ export function useStore() {
       const value = next(storeRef.current);
       storeRef.current = value;
       setStore(value);
-      return saveStore(value);
+      const saved = await saveStore(value);
+      if (standalone && saved) syncWidget(value);
+      return saved;
     },
     [loaded],
   );

@@ -18,7 +18,7 @@ export function LoreSections({ slug, deckId }: { slug: string; deckId: string })
         <p className="mb-2 text-[12.5px] leading-relaxed text-muted">
           {english
             ? "These notes use the classic Rider-Waite-Smith tradition. Premium decks retell the same card in their own visual language, so their imagery may differ."
-            : "아래 이야기는 클래식 덱(라이더-웨이트)의 그림을 기준으로 합니다. 프리미엄 덱은 같은 카드를 저마다의 시선으로 새로 그린 것이라, 그림 속 표현은 다를 수 있습니다."}
+            : "클래식 덱(라이더-웨이트)의 그림을 바탕으로 설명해요. 다른 덱에서는 같은 상징도 다르게 그려질 수 있어요."}
         </p>
       )}
       <details className="border-t border-line">
