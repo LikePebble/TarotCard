@@ -1,0 +1,21 @@
+15-second vertical 9:16 hand-drawn Japanese 2D anime film, stylish action sequence cut like a music video. From the first character shot to the last, use the same soft painterly shading, sunlight and colour as the end frame. First image: flat near-black #14141C, no person, 0.0s only. Character image: face and hair reference only, never shown as a frame. Approved key art: END frame only.
+
+CHARACTER | same outfit throughout
+- Ikyeong, adult woman, 28: long black hime cut with straight bangs, one crimson ribbon on her own left side, mole under her own left eye, narrow vivid red eyes, small mouth. Crimson track jacket with cream sleeve stripes worn open, black mock-neck top, black pleated skirt, sheer black tights with skin showing through. One white sneaker on her own right foot, one coral-red sneaker on her own left foot. Cool, precise, never hurried.
+
+PROP | Her weapon is one polished steel bar with a red grip cap. Rival bars look the same and are pushed in from outside the frame; the people holding them are never seen.
+WORLD | One real place from 0.5s on: a sunlit seaside skatepark, pale concrete ramp, red rails, blue sea and hillside city at left, elevated train and red-awning juice stand at right, huge blue sky. Wind never stops. Black and coral diagonal slabs cut across it as wipes and never replace it.
+
+0.0-0.5 Flat near-black. One thin white diagonal line slices the frame in two.
+0.5-2.4 The black splits open along the line into blazing daylight. Extreme close-up: wind lifts black hair off one red eye, which slides to the lens. Her mouth stays shut.
+2.4-4.4 Reveal hit: wide low side view. She stands alone on the lip of the ramp against the sky, jacket and ribbon streaming, rolls the steel bar once round her wrist and stops it dead under her arm. Hold.
+4.4-6.2 A rival bar shoots in from the left edge. She leans back a hand's width, it passes her cheek, and she knocks it out of frame with one lazy backhand. Sparks, one held pose.
+6.2-8.4 Two more from the right. She drops, turns once with hair and jacket drawing a full circle, parries both on one beat and slides backward down the ramp, sneakers smoking.
+8.4-10.4 Quiet beat. Close on her face: one strand across her lips, a tiny smirk she swallows. Her grip closes on the bar, hand over hand. The scrape of many bars off screen; her eyes harden.
+10.4-11.2 She steps at us. The sole of her white sneaker comes straight down over the lens and covers the whole frame in black rubber. Only the sole is seen.
+11.2-13.5 The foot lifts off and plants at lower screen left, exactly where it stands in the key art. In the same motion her red sneaker plants wide at lower right and she drives her bar up overhead in both hands. Six rival bars are already there, three from lower left and three from lower right, all jolting to a stop around her waist as her stance locks. Dust kicks, hair and ribbon whip past and swing back, the jacket settles last. The camera rocks back once from the impact and settles into the key art view.
+13.5-15.0 Completely still, matching the end frame: full body, wide stance, both hands on her raised bar, brows drawn, lips pressed, red eyes on us, six bars held off below. Seven bars in all.
+
+AUDIO | 160 BPM rock breakbeat, instrumental: palm-muted guitar, breakbeat kit, big snare. Power chord at 2.4, metal hits exactly on each parry, guitar drops to one muted string at 8.4, a heavy stomp at 10.8, the loudest clang at 12.2, feedback chord ringing from 13.5.
+
+AVOID | Visible opponents, more than three rival bars before 11.2, any count but seven at the end, her bar pointing down at the end, matching shoes, swapped shoe colours, bars touching or piercing her, a bar covering her face, empty flat backgrounds after 0.5s, a frozen picture right after the cover, crossfades, views under the skirt (it hangs full and covers her), lingering body angles, extra fingers, duplicate people, outfit changes, text, logos, frames, 3D look, strobing.
