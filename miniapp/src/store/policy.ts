@@ -49,12 +49,13 @@ export function canDraw(store: MiniStore, date: Date, focus: FocusId): boolean {
 }
 
 /** 웹 `lib/tickets.ts`의 안내 문구 원문. 그 모듈은 React 스토어에 묶여 있어 복사한다. */
-export const TICKET_RESET_NOTE = "자정이 지나면 다시 열립니다";
+export const TICKET_RESET_NOTE = "자정부터 다시 뽑을 수 있어요";
 
 export function ticketNoticeOf(remaining: number): string {
+  if (remaining === DAILY_LIMIT) return `오늘은 주제별로 한 장씩, 총 ${DAILY_LIMIT}장을 뽑을 수 있어요`;
   return remaining > 0
-    ? `오늘 ${remaining}번 더 받을 수 있습니다`
-    : "오늘 받을 수 있는 타로는 모두 받았습니다";
+    ? `다른 주제로 ${remaining}장 더 뽑을 수 있어요`
+    : "오늘은 카드를 모두 뽑았어요";
 }
 
 /** 소진일 때만 회복 시점을 덧붙이고 줄을 나눈다. 보여 주는 쪽에 whitespace-pre-line. */

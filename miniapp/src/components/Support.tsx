@@ -18,21 +18,21 @@ export function Support() {
   const busy = offer.status === "busy" || offer.status === "loading";
   const owned = offer.status === "owned";
   return (
-    <section className="rounded-2xl border border-line-gold bg-ink-1 p-5">
+    <section aria-label="광고 제거" className="rounded-2xl border border-line-gold bg-ink-1 px-5 pt-5 pb-2">
       <h2 className="flex items-center gap-3 font-display text-[17px] font-semibold">
         <Heart size={22} weight={owned ? "fill" : "regular"} className="text-gold-soft" aria-hidden />
-        {owned ? "후원해 주셔서 고맙습니다" : "아르카 후원하기"}
+        {owned ? "광고 제거 적용 중" : "광고 영구 제거"}
       </h2>
       <p className="mt-2 text-[13px] text-body">
-        {owned ? "이 앱의 광고가 제거되었습니다." : "한 번의 후원으로 이 앱의 광고를 영구 제거합니다. 자동 결제는 없습니다."}
+        {owned ? "이제 리딩 결과에 광고가 나오지 않아요. 후원해 주셔서 고마워요." : "한 번만 결제하면 리딩 결과를 광고 없이 볼 수 있어요. 자동으로 갱신되지 않아요."}
       </p>
       {canBuy(offer) && <button type="button" onClick={() => request("buy")} className="btn btn-gold mt-4 w-full">
-        {offer.price} · 후원하고 광고 제거
+        {offer.price} · 광고 제거하기
       </button>}
-      <p role="status" className="mt-2 text-[13px] text-muted">
-        {busy ? "스토어에서 확인하고 있어요." : offer.message ||
-          (offer.status === "pending" ? "결제 승인을 기다리고 있습니다." :
-            offer.status === "unavailable" ? "상품을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요." : "")}
+      <p role="status" className="mt-2 text-[13px] text-muted empty:mt-0">
+        {busy ? "구매 내역을 확인하고 있어요." : offer.message ||
+          (offer.status === "pending" ? "결제 승인을 기다리고 있어요." :
+            offer.status === "unavailable" ? "상품을 불러오지 못했어요. 잠시 후 다시 시도해 주세요." : "")}
       </p>
       <div className="flex flex-wrap gap-x-5 text-[13px] text-gold-soft">
         {!owned && <button type="button" disabled={busy} className="min-h-11" onClick={() => request("restore")}>구매 복원</button>}

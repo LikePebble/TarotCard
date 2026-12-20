@@ -60,12 +60,12 @@ export default function LoginPage() {
 
         <div className="mb-8 text-center">
           <h1 className="font-display text-[28px] font-bold tracking-tight text-cream sm:text-[30px]">
-            {user ? (english ? "Welcome back" : "반갑습니다!") : (english ? "Sign in" : "소셜 로그인")}
+            {user ? (english ? "Welcome back" : "반가워요!") : (english ? "Sign in" : "소셜 로그인")}
           </h1>
           <p className="mx-auto mt-2 max-w-[340px] text-sm leading-relaxed text-muted">
             {user
-              ? (english ? "Your account is connected, so your readings and collection are kept safely." : "계정이 연결되었습니다. 리딩 기록과 수집한 카드를 다른 기기에서도 이어서 볼 수 있습니다.")
-              : (english ? "Continue with Kakao or Google to keep your readings across devices." : "카카오 또는 Google 계정으로 로그인하면 다른 기기에서도 리딩 기록을 이어서 볼 수 있습니다.")}
+              ? (english ? "Your account is connected, so your readings and collection are kept safely." : "계정이 연결됐어요. 리딩 기록과 수집한 카드를 다른 기기에서도 이어서 볼 수 있어요.")
+              : (english ? "Continue with Kakao or Google to keep your readings across devices." : "카카오 또는 Google 계정으로 로그인하면 다른 기기에서도 리딩 기록을 이어서 볼 수 있어요.")}
           </p>
         </div>
 
@@ -151,7 +151,7 @@ export default function LoginPage() {
         {/* 하단 캡션 */}
         {!user && (
           <p className="mt-6 text-center text-[12.5px] text-muted/80 leading-relaxed px-2">
-            {english ? <>You can use the basic tarot reading without signing in.<br />Your records stay on this device.</> : <>로그인 없이도 기본 타로 리딩을 이용할 수 있으며,<br />모든 기록은 기기에 저장됩니다.</>}
+            {english ? <>You can use the basic tarot reading without signing in.<br />Your records stay on this device.</> : <>로그인하지 않아도 카드를 뽑을 수 있어요.<br />기록은 이 기기에만 남아요.</>}
           </p>
         )}
       </main>

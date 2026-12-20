@@ -3,14 +3,7 @@
   "configurations": [
     {
       "name": "web",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev",
-        "--",
-        "-p",
-        "3200"
-      ],
+      "url": "http://localhost:3200",
       "port": 3200
     },
     {

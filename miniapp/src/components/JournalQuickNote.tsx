@@ -51,13 +51,13 @@ export function JournalQuickNote({
     <section className="mt-5 rounded-2xl border border-line bg-ink-1 p-5 lg:rounded-[14px]">
       <h2 className="font-display text-[15px] font-semibold lg:text-[16px]">오늘 마음에 남은 것을 한 줄 적어 보세요</h2>
       <p className="mt-1 text-[12.5px] text-muted lg:text-[13px]">
-        나중에 이 카드를 다시 만나면, 오늘 적은 마음도 함께 돌아볼 수 있습니다.
+        오늘 든 생각을 적어 두면 달력에서 다시 읽을 수 있어요.
       </p>
       <textarea
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         rows={3}
-        placeholder="한 줄이어도 좋습니다"
+        placeholder="오늘은 어떤 마음이었나요?"
         aria-label="이날의 일기"
         className="mt-3 w-full resize-y rounded-xl border border-line bg-ink-0 p-3.5 font-serif text-[16px] leading-[1.8] text-body outline-none placeholder:text-muted focus-visible:border-line-gold lg:text-[15px]"
       />
@@ -71,7 +71,7 @@ export function JournalQuickNote({
           저장하기
         </button>
         <span aria-live="polite" className="text-[12.5px] text-muted">
-          {saved ? "저장되었습니다" : ""}
+          {saved ? "저장됐어요" : ""}
         </span>
       </div>
     </section>

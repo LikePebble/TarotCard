@@ -44,7 +44,7 @@ export default function MyPage() {
           MY
         </h1>
         <p className="mt-1 text-[13px] text-muted lg:text-[14px]">
-          {english ? "The cards you meet and the days you record gather here." : "만난 카드와 하루의 기록이 이곳에 쌓입니다."}
+          {english ? "The cards you meet and the days you record gather here." : "지금까지 뽑은 카드와 일기를 돌아보세요."}
         </p>
 
         <div className="mt-5 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-ink-1 lg:mt-8 lg:rounded-[16px]">
@@ -74,8 +74,8 @@ export default function MyPage() {
                 </span>
                 <span className="text-[13px] text-muted lg:text-[14px]">
                   {days > 0
-                    ? (english ? `View ${days} days of readings and notes in the calendar.` : `달력에서 ${days}일의 기록과 일기를 봅니다`)
-                    : (english ? "View readings and notes in the calendar." : "달력에서 리딩과 그날의 일기를 봅니다")}
+                    ? (english ? `View ${days} days of readings and notes in the calendar.` : `일기를 쓴 날은 모두 ${days}일이에요`)
+                    : (english ? "View readings and notes in the calendar." : "날짜를 골라 카드를 다시 보거나 일기를 써 보세요")}
                 </span>
               </span>
             </span>

@@ -79,7 +79,7 @@ export default function CollectionPage() {
           {english ? "Collection" : "컬렉션"}
         </h1>
         <p className="mt-1 text-[13px] text-muted lg:text-[14px]">
-          {english ? "Choose your deck and collect all 78 tarot cards." : "마음에 드는 덱을 고르고, 만난 카드 78장을 컬렉션에 모아 보세요."}
+          {english ? "Choose your deck and collect all 78 tarot cards." : "마음에 드는 덱을 골라 78장의 그림과 해석을 둘러보세요."}
         </p>
         {/*
           카드 의미 색인으로 가는 길. 도감은 아직 만나지 않은 카드를 링크하지
@@ -102,7 +102,7 @@ export default function CollectionPage() {
 
           유료 전환 예고는 넣지 않는다. 결제가 실제로 들어갈 때 약관에 유료
           조항을 세우고 그 절차에 따라 알리기로 했다(약관 제3조). 근거 조문이
-          없는 상태에서 "유료로 바뀔 수 있습니다"만 화면에 두면, 지키지 못할
+          없는 상태에서 "유료로 바뀔 수 있어요"만 화면에 두면, 지키지 못할
           예고가 되거나 나중에 오해의 근거가 된다.
 
           게스트에게는 같은 자리가 안내가 아니라 제안이다. 아래 목록은 로그인
@@ -118,15 +118,15 @@ export default function CollectionPage() {
               id="launch-promo-title"
               className="font-display text-[16px] font-semibold text-gold-soft lg:text-[18px]"
             >
-              {english ? "Sign in to receive premium decks" : "로그인하시면 프리미엄 덱을 드립니다"}
+              {english ? "Sign in to receive premium decks" : "로그인하고 프리미엄 덱 받기"}
             </h2>
             <p className="mt-1.5 text-[13px] leading-relaxed text-body lg:text-[14px]">
               {english
                 ? `For a limited time, signing in gives you ${promoNames}.`
-                : <>출시를 기념하여, 한정 기간 동안 로그인하신 분께 {promoNames} 프리미엄 덱을 드립니다.</>}
+                : <>출시 기념 행사 기간에 로그인하면 {promoNames} 덱을 받을 수 있어요.</>}
             </p>
             <p className="mt-1 text-[12.5px] leading-relaxed text-muted lg:text-[13px]">
-              {english ? "This notice will disappear when the limited promotion ends." : "한정 기간 동안 드리는 것이라 기간이 끝나면 이 안내는 사라집니다."}
+              {english ? "This notice will disappear when the limited promotion ends." : "행사가 끝나면 이 안내는 사라져요."}
             </p>
             <Link
               href="/login?next=/collection"
@@ -149,7 +149,7 @@ export default function CollectionPage() {
             <p className="mt-1 text-[12.5px] leading-relaxed text-muted lg:text-[13px]">
               {english
                 ? `You've received ${promoNames} as part of this limited launch promotion.`
-                : <>로그인해 주신 분께 {promoNames} 프리미엄 덱을 열어 드렸습니다. 한정 기간 동안 드리는 프로모션입니다.</>}
+                : <>출시 기념 선물로 {promoNames} 덱을 드렸어요. 마음에 드는 덱을 골라 카드를 뽑아 보세요.</>}
             </p>
           </section>
         ) : null}
@@ -214,7 +214,7 @@ export default function CollectionPage() {
               {english ? "Launch test tools" : "출시 테스트 도구"}
             </h2>
             <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
-              {english ? "Verify premium-deck grants and revocations before payment integration." : "결제 연동 전 프리미엄 덱의 전체 도감 지급·회수를 검증합니다."}
+              {english ? "Verify premium-deck grants and revocations before payment integration." : "결제 연동 전 프리미엄 덱의 전체 도감 지급·회수를 검증해요."}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {premiumDecks.map((deck) => {

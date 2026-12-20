@@ -5,11 +5,11 @@
     "familyShareable": false,
     "internalID": "10001",
     "localizations": [
-      {"locale":"ko","displayName":"후원하고 광고 제거","description":"한 번 후원하고 아르카의 광고를 영구 제거합니다."},
-      {"locale":"en_US","displayName":"Support Arca","description":"Remove ads permanently."}
+      {"locale":"ko","displayName":"광고 영구 제거","description":"한 번 구매하면 리딩 결과 화면의 배너 광고가 영구적으로 사라집니다."},
+      {"locale":"en_US","displayName":"Remove Ads","description":"Permanently remove banner ads from your tarot readings."}
     ],
     "productID": "arca_support_ad_free",
-    "referenceName": "Arca Support",
+    "referenceName": "Arca Support - Remove Ads",
     "type": "NonConsumable"
   }],
   "settings": {"_locale": "ko", "_storefront": "USA"},

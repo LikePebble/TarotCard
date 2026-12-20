@@ -33,7 +33,7 @@ export function LegalDocumentView({ doc }: { doc: LegalDocument }) {
         ))}
         <section>
           <h2 className="font-display text-[17px] font-semibold text-gold-soft lg:text-[20px]">개정 이력</h2>
-          <p className="mt-2.5 text-[14px] leading-[1.85] text-body lg:text-[15.5px]">지금까지의 개정 내용입니다. 최신 판이 맨 위에 있습니다.</p>
+          <p className="mt-2.5 text-[14px] leading-[1.85] text-body lg:text-[15.5px]">최근에 바뀐 내용부터 확인할 수 있어요.</p>
           <ol className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-ink-1 lg:rounded-[14px]">
             {doc.revisions.map((rev) => (
               <li key={rev.version} className="px-5 py-4 lg:px-6 lg:py-5">

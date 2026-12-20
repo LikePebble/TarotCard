@@ -25,7 +25,7 @@ export default function Collection({
       <MobileTopBar />
       <main className="mx-auto w-full min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-2 lg:max-w-[1060px] lg:overflow-visible lg:px-12 lg:pb-[88px] lg:pt-[72px]">
         <h1 className="font-display text-[27px] font-semibold lg:text-[40px]">컬렉션</h1>
-        <p className="mt-1 text-[13px] text-muted lg:text-[14px]">마음에 드는 덱을 고르고, 만난 카드 78장을 컬렉션에 모아 보세요.</p>
+        <p className="mt-1 text-[13px] text-muted lg:text-[14px]">마음에 드는 덱을 골라 78장의 그림과 해석을 둘러보세요.</p>
         <div className="mt-5 flex flex-col gap-2.5 lg:mt-8">
           {list.map((deck) => {
             const isDefault = deck.id === store.deckId;

@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : "무료 타로 리딩 | 오늘의 카드·과거 현재 미래 | 아르카 타로";
   const description = english
     ? "Draw a free daily tarot card or a three-card past, present, and future spread, then read upright and reversed meanings."
-    : "무료로 오늘의 타로 카드 한 장 또는 과거·현재·미래 3장을 뽑고 정방향·역방향 해석을 읽어보세요.";
+    : "오늘의 카드 한 장이나 과거, 현재, 미래를 짚어 보는 세 장을 무료로 뽑아 보세요. 카드 방향에 따라 해석도 달라져요.";
 
   return {
     title: { absolute: title },

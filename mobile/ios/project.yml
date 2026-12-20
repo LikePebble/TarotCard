@@ -6,6 +6,12 @@ packages:
   GoogleUserMessagingPlatform:
     url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
     exactVersion: 3.1.0
+settings:
+  configs:
+    Debug:
+      ARCA_GROUP: group.kr.ai.realm.arca.debug
+    Release:
+      ARCA_GROUP: group.kr.ai.realm.arca
 targets:
   Arca:
     type: application
@@ -13,10 +19,13 @@ targets:
     deploymentTarget: "16.0"
     sources:
       - path: Arca
+      - path: Shared/Today.swift
       - path: ../web
         type: folder
         buildPhase: resources
     dependencies:
+      - target: ArcaWidget
+        embed: true
       - package: GoogleMobileAds
       - package: GoogleUserMessagingPlatform
     settings:
@@ -24,6 +33,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: kr.ai.realm.arca
         SWIFT_VERSION: "5.0"
         INFOPLIST_FILE: Arca/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Shared/Arca.entitlements
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         OTHER_LDFLAGS: "$(inherited) -ObjC"
@@ -44,6 +54,25 @@ targets:
               case "$id" in ""|*3940256099942544*) echo "error: Production AdMob IDs required"; exit 1;; esac
             done
           fi
+  ArcaWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Widget
+      - path: Shared/Today.swift
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Shared/Arca.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: kr.ai.realm.arca.widget
+        INFOPLIST_FILE: Widget/Info.plist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: kr.ai.realm.arca.debug.widget
   ArcaTests:
     type: bundle.unit-test
     platform: iOS

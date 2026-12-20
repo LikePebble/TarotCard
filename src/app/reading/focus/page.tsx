@@ -105,16 +105,16 @@ export default function FocusPage() {
           {spread === "three" ? (
             <>
               <b className="font-medium text-gold">{english ? "Past · Present · Future" : "과거 · 현재 · 미래"}</b>{" "}
-              {english ? "cards" : "카드를 뽑습니다"}
+              {english ? "cards" : "카드를 뽑아 보세요"}
             </>
           ) : spread === "one" ? (
             <>
-              <b className="font-medium text-gold">{english ? "Daily card" : "오늘의 카드"}</b>{english ? "" : "를 뽑습니다"}
+              <b className="font-medium text-gold">{english ? "Daily card" : "오늘의 카드"}</b>{english ? "" : "를 뽑아 보세요"}
             </>
           ) : null}
         </p>
         <h1 className="mt-1 font-display text-[27px] font-semibold leading-[1.35] lg:mt-0 lg:text-[40px] lg:leading-[1.3]">
-          {english ? "What would you like to explore?" : "무엇이 궁금한가요"}
+          {english ? "What would you like to explore?" : "무엇이 궁금한가요?"}
         </h1>
         {usesTickets ? (
           // 자리는 늘 잡아 두고 문구만 채운다 — 확정되는 순간 목록이 밀려
@@ -143,7 +143,7 @@ export default function FocusPage() {
                 <Link
                   key={option.id}
                   href={`/reading/${slot.readingId}`}
-                  aria-label={english ? `${option.label}, view today's result` : `${option.label}, 오늘 받은 결과 보기`}
+                  aria-label={english ? `${option.label}, view today's result` : `${option.label}, 오늘 뽑은 카드 보기`}
                   className={row}
                 >
                   <span
@@ -152,7 +152,7 @@ export default function FocusPage() {
                     {option.label}
                   </span>
                   <span className={`${noteClass} text-gold-soft`}>
-                    {english ? "Received today · View result" : "오늘 받았습니다 · 결과 보기"}
+                    {english ? "Received today · View result" : "오늘 뽑은 카드 보기"}
                   </span>
                 </Link>
               );
@@ -166,11 +166,11 @@ export default function FocusPage() {
                   key={option.id}
                   type="button"
                   disabled
-                  aria-label={english ? `${option.label}, no more readings today` : `${option.label}, 오늘은 여기까지입니다`}
+                  aria-label={english ? `${option.label}, no more readings today` : `${option.label}, 내일 다시 뽑을 수 있어요`}
                   className={`${row} cursor-not-allowed opacity-45`}
                 >
                   <span className={labelClass}>{option.label}</span>
-                  <span className={`${noteClass} text-muted`}>{english ? "That's all for today" : "오늘은 여기까지"}</span>
+                  <span className={`${noteClass} text-muted`}>{english ? "That's all for today" : "내일 다시 뽑기"}</span>
                 </button>
               );
             }

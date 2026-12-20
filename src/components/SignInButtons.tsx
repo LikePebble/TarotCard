@@ -32,7 +32,7 @@ export function SignInButtons({
       setNotice(
         english
           ? "Supabase environment variables are not configured, so this page is running in demo mode. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local to enable social sign-in."
-          : "현재 Supabase 환경 변수가 설정되지 않아 데모 모드로 동작 중입니다. .env.local 파일에 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_ANON_KEY를 추가하면 실제 소셜 로그인이 진행됩니다.",
+          : "현재 Supabase 환경 변수가 설정되지 않아 데모 모드로 동작 중이에요. .env.local 파일에 NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_ANON_KEY를 추가하면 실제 소셜 로그인이 진행돼요.",
       );
       return;
     }
@@ -44,7 +44,7 @@ export function SignInButtons({
       await signInWithProvider(provider, next);
     } catch (err) {
       console.error(`${provider} 로그인 오류:`, err);
-      setNotice(english ? "Something went wrong while starting sign-in. Please try again." : "로그인 요청 처리 중 오류가 발생했습니다. 다시 시도해 주세요.");
+      setNotice(english ? "Something went wrong while starting sign-in. Please try again." : "로그인을 시작하지 못했어요. 다시 시도해 주세요.");
       setLoadingProvider(null);
     }
   };

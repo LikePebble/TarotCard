@@ -68,14 +68,14 @@ export function JournalQuickNote({ localDate }: { localDate: string }) {
         {english ? "Leave a line about what stays with you today" : "오늘 마음에 남은 것을 한 줄 적어 보세요"}
       </h2>
       <p className="mt-1 text-[12.5px] text-muted lg:text-[13px]">
-        {english ? "When you meet this card again, you can return to what it meant to you today." : "나중에 이 카드를 다시 만나면, 오늘 적은 마음도 함께 돌아볼 수 있습니다."}
+        {english ? "When you meet this card again, you can return to what it meant to you today." : "오늘 든 생각을 적어 두면 달력에서 다시 읽을 수 있어요."}
       </p>
       <textarea
         ref={areaRef}
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         rows={3}
-        placeholder={english ? "A single line is enough" : "한 줄이어도 좋습니다"}
+        placeholder={english ? "A single line is enough" : "오늘은 어떤 마음이었나요?"}
         aria-label={english ? "Journal for this day" : "이날의 일기"}
         className="mt-3 w-full resize-y rounded-xl border border-line bg-ink-0 p-3.5 font-serif text-[14.5px] leading-[1.8] text-body outline-none placeholder:text-muted focus-visible:border-line-gold lg:text-[15px]"
       />
@@ -89,7 +89,7 @@ export function JournalQuickNote({ localDate }: { localDate: string }) {
           {english ? "Save" : "저장하기"}
         </button>
         <span aria-live="polite" className="text-[12.5px] text-muted">
-          {saved ? (english ? "Saved" : "저장되었습니다") : ""}
+          {saved ? (english ? "Saved" : "저장됐어요") : ""}
         </span>
       </div>
     </section>

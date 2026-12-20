@@ -27,7 +27,7 @@ function LoreSections({ slug, deckId }: { slug: string; deckId: string }) {
     <section className="mt-7 lg:max-w-[560px]">
       {deckId !== "classic" && (
         <p className="mb-2 text-[12.5px] leading-relaxed text-muted">
-          아래 이야기는 클래식 덱(라이더-웨이트)의 그림을 기준으로 합니다. 프리미엄 덱은 같은 카드를 저마다의 시선으로 새로 그린 것이라, 그림 속 표현은 다를 수 있습니다.
+          클래식 덱(라이더-웨이트)의 그림을 바탕으로 설명해요. 다른 덱에서는 같은 상징도 다르게 그려질 수 있어요.
         </p>
       )}
       <details className="border-t border-line">
@@ -88,7 +88,7 @@ function CollectHistory({ slug, deckId, store }: { slug: string; deckId: string;
       ) : (
         <div>
           <span className="inline-block rounded-full border border-line px-3 py-1 text-[12px] text-muted">미수집</span>
-          <p className="mt-2.5 text-[14px] text-muted">아직 이 덱에서 만나지 않은 카드입니다.</p>
+          <p className="mt-2.5 text-[14px] text-muted">이 덱에서는 아직 이 카드를 뽑지 않았어요.</p>
         </div>
       )}
     </div>
@@ -165,7 +165,7 @@ export default function CardDetail({ deckId, slug, store }: { deckId: string; sl
               <section className="mt-7 border-t border-line pt-6 lg:mt-9 lg:pt-7">
                 <h2 className="font-display text-[19px] font-semibold text-gold-soft lg:text-[22px]">역방향으로 나왔다면</h2>
                 <p className="mt-1 text-[12.5px] text-muted lg:text-[13px]">
-                  역방향은 정방향과 정반대라는 뜻이 아닙니다. 같은 힘이 늦어지거나 안으로 향하거나, 지나치게 드러난 상태로 읽습니다.
+                  카드가 거꾸로 나와도 뜻이 꼭 반대가 되지는 않아요. 같은 성향이 겉으로 드러나지 않거나 지나치게 강해질 수도 있어요.
                 </p>
                 <div className="mt-3 space-y-3 font-serif text-[15px] text-body lg:max-w-[560px] lg:text-base">
                   {reversedParagraphs.map((paragraph) => (

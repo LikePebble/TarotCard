@@ -37,7 +37,7 @@ export function cardSharePayload(
   }
   return {
     title: `${nameKo} ${nameEn} · 아르카 타로`,
-    text: `오늘 제가 만난 카드는 ${nameKo}입니다. ${selectedDeckName}으로 뽑았어요.`,
+    text: `오늘 ${selectedDeckName}에서 뽑은 카드예요. 「${nameKo}」`,
     url: shareCardUrl(origin, deckId, slug),
   };
 }
@@ -91,11 +91,11 @@ export function shareNoticeOf(
 ): string | null {
   switch (outcome) {
     case "copied":
-      return locale === "en" ? "Link copied" : "링크를 복사했습니다";
+      return locale === "en" ? "Link copied" : "링크를 복사했어요";
     case "failed":
       return locale === "en"
         ? "Unable to share. Please copy the link from your address bar"
-        : "공유하지 못했습니다. 주소창의 링크를 복사해 주세요";
+        : "공유하지 못했어요. 주소창의 링크를 복사해 주세요";
     default:
       return null;
   }

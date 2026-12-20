@@ -16,7 +16,7 @@ import type { MiniStore, Orientation } from "../store/types";
 /** 웹 `src/app/reading/ReadingResult.tsx`의 1카드 결과 원문(한국어 분기). */
 
 const REVERSED_FALLBACK =
-  "역방향은 본래 의미가 약해지거나 안으로 향하고, 때로 지나치게 드러난 상태로 읽습니다. 위 해석에서 어느 흐름이 늦어지거나 눌려 있는지 살펴볼 수 있습니다.";
+  "역방향에서는 카드가 뜻하는 성향이 약해지거나 지나치게 강해질 수 있어요. 드러내지 못한 마음은 없는지 돌아보세요.";
 
 function reversedParagraphs(card: Card): string[] {
   const text = reversedCards[card.slug]?.ko;
@@ -224,8 +224,8 @@ export default function ResultScreen({
       <div className="flex min-h-[100dvh] flex-col">
         {backNav}
         <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col items-center justify-center px-6 text-center">
-          <p className="font-display text-[21px] font-semibold">리딩을 찾을 수 없습니다</p>
-          <p className="mt-1.5 text-[14px] text-muted">이 결과는 이 기기에 저장되어 있지 않습니다.</p>
+          <p className="font-display text-[21px] font-semibold">리딩을 찾을 수 없어요</p>
+          <p className="mt-1.5 text-[14px] text-muted">카드를 뽑았던 기기에서 다시 확인해 주세요.</p>
           <Link to={{ name: "reading" }} className="btn btn-gold mt-6">
             리딩 시작하기
           </Link>

@@ -379,7 +379,7 @@ export default function DrawPage() {
           role="alert"
           className="fixed inset-x-4 top-4 z-[60] mx-auto max-w-[520px] rounded-xl border border-line-gold bg-ink-1 px-4 py-3 text-center text-[13px] text-gold-soft shadow-xl"
         >
-          {english ? "We could not save this result on this device. Check available storage and try again." : "이 기기에 결과를 저장하지 못했습니다. 저장 공간을 확인한 뒤 다시 이용해 주세요."}
+          {english ? "We could not save this result on this device. Check available storage and try again." : "이 기기에 결과를 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 이용해 주세요."}
         </p>
       ) : null}
       <DesktopNav active="reading" />
@@ -421,10 +421,10 @@ export default function DrawPage() {
             </p>
             <h1 className="mt-1.5 px-6 font-display text-[27px] font-semibold leading-[1.35] lg:text-[40px]">
               {phase === "shuffling"
-                ? english ? "Shuffling the cards" : "카드를 섞고 있습니다"
+                ? english ? "Shuffling the cards" : "카드를 섞고 있어요"
                 : phase === "flipping" ||
                     (spread === "one" && chargingFanId !== null)
-                  ? english ? "Revealing the cards" : "카드를 공개합니다"
+                  ? english ? "Revealing the cards" : "카드를 펼쳐 볼게요"
                   : spread === "three" && pickedFanIds.length > 0
                     ? english ? "Choose one more card" : "한 장 더 고르세요"
                     : english ? "Choose the card that draws you" : "마음이 가는 카드를 고르세요"}
@@ -641,10 +641,10 @@ export default function DrawPage() {
             </div>
             <p className="px-6 text-[13px] text-muted lg:hidden">
               {phase === "shuffling"
-                ? english ? "Tap the screen to reveal now" : "화면을 누르면 바로 펼칩니다"
+                ? english ? "Tap the screen to reveal now" : "바로 펼치려면 화면을 눌러 주세요"
                 : spread === "three"
-                  ? english ? "Your chosen card will move into its slot" : "고른 카드가 자리에 놓입니다"
-                  : english ? "Tap a card to turn it over" : "카드를 눌러 뒤집습니다"}
+                  ? english ? "Your chosen card will move into its slot" : "고른 카드를 놓을게요"
+                  : english ? "Tap a card to turn it over" : "마음이 가는 카드를 눌러 보세요"}
             </p>
           </main>
         ) : spread === "one" ? (

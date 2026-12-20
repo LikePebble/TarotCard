@@ -96,7 +96,7 @@ export default function JournalPage() {
         <p className="mt-1 text-[13px] text-muted lg:text-[14px]">
           {english
             ? "Keep each day's cards and reflections together on the calendar."
-            : "매일의 카드와 마음을 달력에 모아 둡니다."}
+            : "날짜를 골라 그날 뽑은 카드와 일기를 확인해 보세요."}
         </p>
 
         {loading ? (
@@ -117,12 +117,12 @@ export default function JournalPage() {
               <div className="mt-6 flex flex-col items-center rounded-2xl border border-line bg-ink-1 px-6 py-10 text-center lg:rounded-[18px]">
                 <Notebook size={28} className="text-gold-soft" aria-hidden />
                 <p className="mt-3 font-display text-lg font-semibold lg:text-[21px]">
-                  {english ? "No entries yet" : "아직 기록이 없습니다"}
+                  {english ? "No entries yet" : "아직 기록이 없어요"}
                 </p>
                 <p className="mt-1 max-w-[320px] text-[13.5px] text-muted lg:text-[15px]">
                   {english
                     ? "A reading marks its date on the calendar, and you can open any day to leave a journal entry."
-                    : "리딩을 하면 그날이 달력에 표시되고, 어느 날이든 눌러 일기를 남길 수 있습니다."}
+                    : "카드를 뽑은 날은 달력에 표시해요. 카드를 뽑지 않은 날에도 일기를 쓸 수 있어요."}
                 </p>
                 <Link href="/reading" className="btn btn-gold mt-5">
                   {english ? "Start a reading" : "리딩 시작하기"}

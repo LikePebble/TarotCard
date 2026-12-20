@@ -55,7 +55,7 @@ export function validateInquiry(input: unknown): InquiryValidation {
     return { ok: false, error: `문의 내용을 ${INQUIRY_MIN_LENGTH}자 이상 입력해 주세요.` };
   }
   if (trimmed.length > INQUIRY_MAX_LENGTH) {
-    return { ok: false, error: `문의 내용은 ${INQUIRY_MAX_LENGTH}자까지 입력할 수 있습니다.` };
+    return { ok: false, error: `문의 내용은 ${INQUIRY_MAX_LENGTH}자까지 입력할 수 있어요.` };
   }
   if (responseContact !== undefined && typeof responseContact !== "string") {
     return { ok: false, error: "답변받을 연락처를 확인해 주세요." };
@@ -65,7 +65,7 @@ export function validateInquiry(input: unknown): InquiryValidation {
   if (trimmedContact && trimmedContact.length > INQUIRY_CONTACT_MAX_LENGTH) {
     return {
       ok: false,
-      error: `답변받을 연락처는 ${INQUIRY_CONTACT_MAX_LENGTH}자까지 입력할 수 있습니다.`,
+      error: `답변받을 연락처는 ${INQUIRY_CONTACT_MAX_LENGTH}자까지 입력할 수 있어요.`,
     };
   }
 

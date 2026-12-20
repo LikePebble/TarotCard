@@ -1,0 +1,21 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/today" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/today_bg"
+    android:paddingHorizontal="14dp" android:paddingVertical="9dp">
+    <ImageView android:id="@+id/art" android:layout_width="76dp" android:layout_height="128dp"
+        android:src="@drawable/cover" android:scaleType="fitCenter" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical" android:layout_marginStart="14dp">
+        <TextView android:id="@+id/day" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="☾  오늘의 타로" android:textColor="#E7C482" android:textSize="13sp" android:maxLines="1" />
+        <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:text="한 장 뽑아 볼까요?" android:textStyle="bold"
+            android:textColor="#FFF4DD" android:textSize="20sp" android:maxLines="1"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="13sp" android:autoSizeMaxTextSize="20sp" />
+        <TextView android:id="@+id/focus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="마음에 걸리는 주제를 골라 보세요." android:textColor="#E7C482" android:textSize="13sp" android:maxLines="2" />
+        <TextView android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="카드 뽑기  →" android:textColor="#FFF4DD" android:textSize="15sp"
+            android:breakStrategy="balanced" android:maxLines="3" android:ellipsize="end" />
+    </LinearLayout>
+</LinearLayout>
