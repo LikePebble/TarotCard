@@ -167,6 +167,9 @@ final class Reader: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
               let command = message.body as? String else { return }
         if command == "widget:ready" {
             widgetReady = true
+            // 늦게 열린 화면 위에 다시 시도 버튼이 남지 않게 한다.
+            startupCheck?.cancel()
+            retry.isHidden = true
             if pendingToday { openToday() }
             return
         }
